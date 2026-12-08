@@ -1,0 +1,126 @@
+{
+  "agent": "python -m agent_bench.agents.stub",
+  "summary": {
+    "count": 2,
+    "passed": 0,
+    "mean": 5.0,
+    "by_level": {
+      "easy": 5.0
+    },
+    "pass_at": 70.0
+  },
+  "tasks": [
+    {
+      "id": "voltage_divider",
+      "title": "电阻分压",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Divider",
+      "score": 0.0,
+      "max": 100,
+      "passed": false,
+      "error": null,
+      "elapsed_s": 0.059,
+      "items": [
+        {
+          "name": "5V 电源",
+          "earned": 0.0,
+          "max": 10,
+          "detail": "需要 1 个，找到 0 个"
+        },
+        {
+          "name": "两只 1kΩ 电阻",
+          "earned": 0.0,
+          "max": 20,
+          "detail": "需要 2 个，找到 0 个"
+        },
+        {
+          "name": "地",
+          "earned": 0.0,
+          "max": 10,
+          "detail": "需要 1 个，找到 0 个"
+        },
+        {
+          "name": "串联分压拓扑",
+          "earned": 0.0,
+          "max": 20,
+          "detail": "两只 1kΩ 要串联，上端接 5V，下端接地"
+        },
+        {
+          "name": "输出为输入的一半",
+          "earned": 0.0,
+          "max": 25,
+          "detail": "拓扑不成立，未计算分压比"
+        },
+        {
+          "name": "VOUT 标在中点",
+          "earned": 0.0,
+          "max": 15,
+          "detail": "outputs.VOUT 要落在两只电阻的公共端"
+        }
+      ]
+    },
+    {
+      "id": "buzzer_alarm",
+      "title": "三极管蜂鸣器",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Buzzer Alarm",
+      "score": 10.0,
+      "max": 100,
+      "passed": false,
+      "error": null,
+      "elapsed_s": 0.055,
+      "items": [
+        {
+          "name": "BC547",
+          "earned": 0.0,
+          "max": 12,
+          "detail": "需要 1 个，找到 0 个"
+        },
+        {
+          "name": "蜂鸣器",
+          "earned": 0.0,
+          "max": 10,
+          "detail": "需要 1 个，找到 0 个"
+        },
+        {
+          "name": "按键",
+          "earned": 0.0,
+          "max": 8,
+          "detail": "需要 1 个，找到 0 个"
+        },
+        {
+          "name": "10kΩ 基极限流",
+          "earned": 10,
+          "max": 10,
+          "detail": "需要 1 个，找到 1 个"
+        },
+        {
+          "name": "1kΩ 偏置",
+          "earned": 0.0,
+          "max": 10,
+          "detail": "需要 1 个，找到 0 个"
+        },
+        {
+          "name": "电源",
+          "earned": 0.0,
+          "max": 8,
+          "detail": "需要 1 个，找到 0 个"
+        },
+        {
+          "name": "地",
+          "earned": 0.0,
+          "max": 6,
+          "detail": "需要 1 个，找到 0 个"
+        },
+        {
+          "name": "低边开关",
+          "earned": 0.0,
+          "max": 36,
+          "detail": "NPN 低边开关：发射极接地，蜂鸣器在集电极与电源之间，10kΩ 从按键进入基极，1kΩ 从基极到地"
+        }
+      ]
+    }
+  ]
+}

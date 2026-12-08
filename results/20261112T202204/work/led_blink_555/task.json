@@ -1,0 +1,7 @@
+{
+  "id": "led_blink_555",
+  "title": "555 闪灯",
+  "level": "medium",
+  "tier": "功能",
+  "prompt": "用 555 做无稳态闪灯。电源从两脚连接器进入，负极是地。\n555 的 1 脚接地，4 脚和 8 脚接连接器正极。两只 1MΩ：一只从正极到 7 脚，另一只从 7 脚到 6 脚。\n2 脚与 6 脚相连。1.5nF 从 6 脚接到地。0.01µF 从 5 脚接到地。\n3 脚经 470Ω 驱动 LED，LED 阴极接地。按这个 RC 计算，频率约为 320 Hz。\n\n引脚约定（提交时必须遵守）：\n- 连接写成 [\"参考名.引脚\", \"参考名.引脚\"]。outputs 是 {\"网络名\": \"参考名.引脚\"}。\n- 电阻、电容、开关、蜂鸣器、扬声器、电机、保险丝、电感、连接器：引脚 1 和 2。电解电容 1 为正。\n- 二极管和 LED：1 或 A 为阳极，2 或 K 为阴极。\n- NPN / PNP：1 或 C 集电极，2 或 B 基极，3 或 E 发射极。\n- 电压源：1 或 + 为正，2 或 - 为负。地和电源符号只有引脚 1。\n- 电位器：1 和 2 是两端，3 或 W 是滑动端。\n- 555：标准引脚 1 GND、2 TRIG、3 OUT、4 RESET、5 CTRL、6 THR、7 DIS、8 VCC。\n- 78xx：1 IN、2 GND、3 OUT。LM317：1 ADJ、2 OUT、3 IN。\n- L293：1 EN1、3 OUT1、6 OUT2、8 VS、16 VCC。\n类型可用 resistor、capacitor、diode、led、npn、pnp、switch、buzzer、speaker、motor、fuse、inductor、connector、pot、source、ground、power、ic、zener。型号写在 value 里。"
+}

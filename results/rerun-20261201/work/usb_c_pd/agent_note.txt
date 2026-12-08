@@ -1,0 +1,35 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T050423-bb4988c9
+
+tool_error
+我画好了 USB-C 供电转 5V/3.3V 的原理图，ERC 通过（0 错误、0 警告），`verify_design` 的规则也全部通过。SIC477 用了替代符号，SIC437A 的引脚定义与 SIC477 不同，SIC477 的引脚对应关系需要你核对。
+
+原理图文件在：
+`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T050423-bb4988c9\projects\usbc_pd_power\usbc_pd_power.kicad_sch`
+
+**电路内容**
+- **USB-C 输入（J1）：** 使用纯供电的 24 脚 USB-C 座。VBUS 经 `power:VBUS` 符号接出，CC1、CC2 接 U1。
+- **PD 控制器（U1，STUSB4500）：**
+  - CC1 与 CC1DB 并接，CC2 与 CC2DB 并接。
+  - VDD 和 VSYS 接 VBUS，VBUS_VS_DISCH 经 R1（1k）接 VBUS。
+  - VREG_2V7 和 VREG_1V2 各带 1µF 电容，ADDR0、ADDR1、RESET 接地。
+- **降压（U2，Value 写 SIC477）：**
+  - 输入接 VBUS，旁边有 C4、C5（10µF）和 C6（100nF）。
+  - 开关节点 SW 经 L1（2.2µH）接到 +5V，输出端有 C10、C11（22µF）和 C12（10µF）。
+  - 反馈由 R7（73.2k）和 R8（10k）分压，按 0.6V 参考电压计算，输出约 5V。
+  - 其余外围：BOOT 与 PHASE 之间 C7（100nF）；PHASE 经 R4（0Ω）接 SW；VDD 经 R5（2.2Ω）接 VDRV，各带 C8（1µF）和 C9（4.7µF）；EN 经 R6（100k）上拉到 VDD。
+- **3.3V：** U3（AMS1117-3.3）从 +5V 降到 +3.3V，输出端有 C13（22µF）。
+- **直流输出：** J3 输出 5V 和地，J4 输出 3.3V 和地。
+- **I2C/Qwiic 口（J2）：** 四脚依次为 GND、3V3、SDA、SCL。SDA、SCL 接 U1，并各有 4.7k 上拉到 3.3V（R2、R3）。
+- **电源符号：** 地和各电源轨用 KiCad 电源符号，并在 GND、VBUS、+5V 上放了 PWR_FLAG。
+
+**需要你注意的地方**
+- **SIC477 是替代符号：** 本地库里没有 SIC477，只有 SIC43x 系列。我用 `Regulator_Switching:SIC437A` 作符号，Value 写 `SIC477`。真实 SIC477 的封装和引脚定义与它不同，实际制板前请换成正确的符号和封装，并核对外围参数。
+- **没有用层次图纸：** 工具只支持单张图纸，所以全部画在一张里。
+- **VBUS_EN_SNK 没有接：** 我没有加 VBUS 的 PMOS 开关。
+- **STUSB4500 的 NVM 需自行配置：** 要通过 I2C 口把电压档位写进去。
+- **没有做仿真，也没有做 PCB：** 当前环境没有 ngspice，所以电路没有仿真过。你只要求原理图，我也没有建 PCB。原理图里没有指定封装。
+- **未使用的引脚：** STUSB4500 的 NC、DISCH、ATTACH、ALERT、GPIO、POWER_OK2/3、A_B_SIDE 引脚，以及 U2 的 PGOOD 和 GL 引脚，都标成了未连接。
+Files (usbc_pd_power): usbc_pd_power.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every required rule matches the current schematic.
+Unresolved tool errors: calculate_parameters: 'r_bottom'

@@ -1,0 +1,7 @@
+{
+  "id": "metronome",
+  "title": "555 节拍器",
+  "level": "medium",
+  "tier": "功能",
+  "prompt": "画一张 555 节拍器原理图。电源用 Battery_Cell。定时器的 Value 写 555。\n图中还要有一只电位器、一只扬声器、两只电阻和三只电容。\n这些电阻、电容和电位器没有规定数值，Value 分别写 R、C 和 R_Variable。\nTRIG 与 THRES 连在一起，并经过其中一只电容。扬声器要接到电路里。\n\n请画出 KiCad 原理图，保存到命令行 --out 给出的文件。\n评分直接读取这份原理图，和 benchmark 里的参考原理图对照：元件种类、取值，以及它们连成的网络。\n电源和地用 KiCad 电源符号。取值写在符号的 Value 里。"
+}

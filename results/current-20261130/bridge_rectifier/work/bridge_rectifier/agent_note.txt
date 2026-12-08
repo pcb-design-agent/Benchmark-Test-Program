@@ -1,0 +1,33 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261130T234110-85007e6d
+
+tool_error
+原理图已写好，但 ngspice 仿真没有跑成：环境里找不到 ngspice 程序。
+
+**已完成**
+- 项目目录：`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261130T234110-85007e6d\projects\bridge_rectifier`
+- 原理图文件：`...\bridge_rectifier\bridge_rectifier.kicad_sch`
+- 元件：
+  - V1、V2：`Simulation_SPICE:VSIN`，Value 为 `12V`。
+  - D1–D4：`Diode:1N4007`。
+  - C1：`Device:C_Polarized`，Value 为 `4000uF`。
+  - R1：`Device:R`，Value 为 `1k`。
+- 网络：
+  - AC1：V1 正端、D1 阳极、D3 阴极。
+  - AC2：V2 正端、D2 阳极、D4 阴极。
+  - DC_POS：D1 和 D2 的阴极、C1 正极、R1 一端。
+  - GND：D3 和 D4 的阳极、C1 负极、R1 另一端、V1 和 V2 的负端。
+
+**检查结果**
+- ERC：通过，0 错误、0 警告。
+- verify_design：通过，没有违规项。
+- 导出的 SPICE 网络表中，4 只二极管、C1 和 R1 的连接与上面的描述一致。两只电压源没有进入网络表，这是 VSIN 符号缺少 SPICE 参数导致的，仿真时需要外接激励。
+- ngspice 仿真：未运行，报 “Program ngspice was not found”。需要安装 ngspice，并放到 PATH 或设置 NGSPICE 环境变量，之后再用外部激励 `V1 AC1 0 DC 12`、`V2 AC2 0 DC 12` 跑 `.op`。所以直流输出电压我没有验证。
+
+**未解决的问题和需要你确认的地方**
+1. 工具不支持电源符号：写入 `power:GND` 会报 “power symbols are not supported by this generator”。因此直流负用名为 `GND` 的网络表示，原理图里没有 KiCad 电源符号。这不满足“用 KiCad 电源符号”的要求，如果评分看符号种类，会有偏差。
+2. 你没说两只电压源的另一端接哪里。我把它们都接到 GND，也就是直流负。如果你想让两只源串联浮空，或者接别的节点，告诉我，我再改。
+3. 正端网络我命名为 `DC_POS`，没有放电源符号。
+Files (bridge_rectifier): bridge_rectifier.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every retrieved rule matches the current schematic.
+Unresolved tool errors: run_ngspice: Program ngspice was not found

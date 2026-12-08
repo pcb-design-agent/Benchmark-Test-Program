@@ -1,0 +1,49 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T045337-886eeb4d
+
+completed
+PWM 直流电机调速原理图已经画好,ERC 通过,0 错误、0 警告。`verify_design` 的必需规则也都通过。
+
+原理图文件:`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T045337-886eeb4d\projects\design\design.kicad_sch`
+
+**元件(Value 按你的要求填写)**
+- J1:两脚螺丝端子 `Screw_Terminal_01x02`
+- U1:`ICM7555xP`
+- U2:`L293`
+- M1:`Motor_DC`
+- D1、D2:`1N4001`
+- R1、R2:100Ω
+- R3:1kΩ
+- R4:`R`(没有给数值)
+- C1:10µF
+- SW1:`SW_SPST` 开关
+
+**连接**
+- **电源:** J1.1 接 +5V 符号,J1.2 接 GND 符号。两个网络各放了一个 PWR_FLAG。
+- **555 振荡:**
+  - +5V 经 R3(1k)接 7 脚。
+  - 7 脚经 R1(100Ω)接 6 脚和 2 脚。
+  - 6、2 脚再接 C1(10µF)到地。
+  - 4 脚(复位)接 +5V,5 脚悬空。
+- **使能:** 555 的 3 脚输出经 R2(100Ω)接 L293 的 EN1,2(1 脚)。
+- **电机:** M1 接 L293 的 1Y(3 脚)和 2Y(6 脚)。D1、D2 反并联在电机两端。
+- **方向开关:**
+  - SW1 接在 +5V 和 L293 的 1A 之间。
+  - R4 把 1A 下拉到地。
+  - 2A 接地。
+  - 开关闭合和断开时,电机转向相反。
+- **L293 其他引脚:**
+  - VCC1 和 VCC2 都接 +5V。
+  - 所有 GND 脚接地。
+  - 用不到的 3A、4A、EN3,4 接地。
+  - 3Y、4Y 标为未连接。
+
+**说明**
+- R2 和 R4 的位置、SW1 的用途,你没有规定,是我按常见接法定的。如果参考图接法不同,网络对照时可能有出入。
+- ngspice 没有安装,电路没有仿真。
+- `verify_design` 有两条建议,我没有采纳:
+  - L293 电源脚没有去耦电容。你列了确切的元件清单,所以我没有多加电容。
+  - R4 的 Value 是 `R`,仿真和 BOM 读不了。这是你要求的写法,所以保持原样。
+- 你只要求原理图,所以没有生成 PCB。
+Files (design): design.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every required rule matches the current schematic. Advice, not a failure: U2 supply net has no capacitor to ground; R4 value 'R' is not a simulation value.

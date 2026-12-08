@@ -1,0 +1,78 @@
+{
+  "components": [
+    {
+      "ref": "V1",
+      "type": "source",
+      "value": "9V"
+    },
+    {
+      "ref": "SW1",
+      "type": "switch",
+      "value": "SW"
+    },
+    {
+      "ref": "R1",
+      "type": "resistor",
+      "value": "10k"
+    },
+    {
+      "ref": "R2",
+      "type": "resistor",
+      "value": "1k"
+    },
+    {
+      "ref": "Q1",
+      "type": "npn",
+      "value": "BC547"
+    },
+    {
+      "ref": "BZ1",
+      "type": "buzzer",
+      "value": "Buzzer"
+    },
+    {
+      "ref": "GND1",
+      "type": "ground",
+      "value": "GND"
+    }
+  ],
+  "connections": [
+    [
+      "V1.+",
+      "SW1.1"
+    ],
+    [
+      "SW1.2",
+      "R1.1"
+    ],
+    [
+      "R1.2",
+      "Q1.B"
+    ],
+    [
+      "R2.1",
+      "Q1.B"
+    ],
+    [
+      "R2.2",
+      "GND1.1"
+    ],
+    [
+      "Q1.E",
+      "GND1.1"
+    ],
+    [
+      "V1.+",
+      "BZ1.1"
+    ],
+    [
+      "BZ1.2",
+      "Q1.C"
+    ],
+    [
+      "V1.-",
+      "GND1.1"
+    ]
+  ],
+  "outputs": {}
+}

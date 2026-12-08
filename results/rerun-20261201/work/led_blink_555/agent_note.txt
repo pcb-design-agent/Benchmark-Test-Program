@@ -1,0 +1,23 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T045030-d78f06d7
+
+completed
+无稳态闪灯原理图已画好，ERC 通过（0 错误，0 警告），`verify_design` 也通过。由于没有安装 ngspice，我没有做电路仿真。
+
+文件路径：`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T045030-d78f06d7\projects\design\design.kicad_sch`
+
+元件和连接如下：
+- **U1（NA555P）**：GND 脚（1）接地。VCC 脚（8）和 RESET 脚（4）接正端。TRIG 脚（2）与 THRES 脚（6）相连。
+- **J1（两脚螺丝端子）**：1 脚为正端，接 VCC 电源符号；2 脚接 GND 电源符号。
+- **R1（1M）**：一端接正端，另一端接 DISCH 脚（7）。
+- **R2（1M）**：一端接 DISCH，另一端接 THRES。
+- **C1（1.5nF）**：一端接 THRES，另一端接地。
+- **C2（0.01µF）**：一端接 CONT 脚（5），另一端接地。
+- **R3（470）**：一端接 OUT 脚（3），另一端接 D1 阳极。
+- **D1（LED）**：阴极接地。
+
+电源和地用 KiCad 的 `power:VCC` 和 `power:GND` 符号，两个网络各加了一个 PWR_FLAG。取值都写在各符号的 Value 里。
+
+另外，这次只画了原理图，没有分配封装，也没有做 PCB。
+Files (design): design.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every required rule matches the current schematic.

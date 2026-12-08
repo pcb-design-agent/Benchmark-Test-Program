@@ -1,0 +1,215 @@
+(kicad_sch
+  (version 20231120)
+  (generator "Dylan_Heinkel")
+  (generator_version "8.0")
+  (uuid "vco-0001-0000-0000-000000000001")
+  (paper "A3")
+
+  (title_block
+    (title "Eurorack VCO Module - Analog Voltage Controlled Oscillator")
+    (date "2025-12-15")
+    (rev "1.0")
+    (company "Dylan Heinkel Electronics")
+    (comment 1 "Triangle/Saw/Pulse/Sine outputs, 1V/octave tracking")
+    (comment 2 "Frequency range: ~20 Hz to ~12 kHz")
+    (comment 3 "AS3340 VCO core + AS3360 VCA + supporting circuitry")
+    (comment 4 "10HP Eurorack format, ±12V supply")
+  )
+
+  (lib_symbols
+    (symbol "Alfa:AS3340"
+      (pin_numbers hide) (pin_names (offset 1.016))
+      (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at -10.16 17.78 0))
+      (property "Value" "AS3340" (at 0 17.78 0))
+      (property "Footprint" "Package_DIP:DIP-16_W7.62mm" (at 0 -22.86 0))
+      (property "Description" "VCO Core - 1V/oct linear, sync, FM input" (at 0 0 0))
+      (symbol "AS3340_0_1"
+        (rectangle (start -12.7 15.24) (end 12.7 -15.24)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (pin power_in line (at -15.24 12.7 0) (length 2.54) (name "V+") (number "14"))
+        (pin power_in line (at -15.24 -12.7 0) (length 2.54) (name "V-") (number "8"))
+        (pin input line (at -15.24 7.62 0) (length 2.54) (name "1V/OCT_IN") (number "15"))
+        (pin input line (at -15.24 5.08 0) (length 2.54) (name "LIN_FM_IN") (number "5"))
+        (pin input line (at -15.24 2.54 0) (length 2.54) (name "HF_TRACK") (number "13"))
+        (pin input line (at -15.24 0 0) (length 2.54) (name "SYNC_IN") (number "9"))
+        (pin output line (at 15.24 12.7 180) (length 2.54) (name "TRI_OUT") (number "3"))
+        (pin output line (at 15.24 10.16 180) (length 2.54) (name "SAW_OUT") (number "2"))
+        (pin output line (at 15.24 7.62 180) (length 2.54) (name "PULSE_OUT") (number "4"))
+        (pin input line (at 15.24 5.08 180) (length 2.54) (name "PW_IN") (number "1"))
+        (pin passive line (at 15.24 -7.62 180) (length 2.54) (name "TIMING_C") (number "11"))
+        (pin passive line (at 15.24 -10.16 180) (length 2.54) (name "TEMPCO") (number "12"))
+      )
+    )
+
+    (symbol "Alfa:AS3360"
+      (pin_numbers hide) (pin_names (offset 1.016))
+      (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at -7.62 12.7 0))
+      (property "Value" "AS3360" (at 0 12.7 0))
+      (property "Footprint" "Package_DIP:DIP-8_W7.62mm" (at 0 -15.24 0))
+      (property "Description" "Dual VCA - controlled amplifier for waveform mixing" (at 0 0 0))
+      (symbol "AS3360_0_1"
+        (rectangle (start -10.16 10.16) (end 10.16 -10.16)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (pin power_in line (at -12.7 7.62 0) (length 2.54) (name "V+") (number "8"))
+        (pin power_in line (at -12.7 -7.62 0) (length 2.54) (name "GND") (number "4"))
+        (pin input line (at -12.7 5.08 0) (length 2.54) (name "CV_A") (number "1"))
+        (pin input line (at -12.7 2.54 0) (length 2.54) (name "IN_A") (number "2"))
+        (pin output line (at 12.7 5.08 180) (length 2.54) (name "OUT_A") (number "3"))
+        (pin input line (at -12.7 -2.54 0) (length 2.54) (name "CV_B") (number "7"))
+        (pin input line (at -12.7 -5.08 0) (length 2.54) (name "IN_B") (number "6"))
+        (pin output line (at 12.7 -2.54 180) (length 2.54) (name "OUT_B") (number "5"))
+      )
+    )
+
+    (symbol "TI:TL074"
+      (pin_numbers hide) (pin_names (offset 1.016))
+      (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at -7.62 12.7 0))
+      (property "Value" "TL074" (at 0 12.7 0))
+      (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm" (at 0 -15.24 0))
+      (property "Description" "Quad JFET-Input Op-Amp, Audio Grade" (at 0 0 0))
+      (symbol "TL074_0_1"
+        (rectangle (start -10.16 10.16) (end 10.16 -10.16)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (pin power_in line (at -12.7 8.89 0) (length 2.54) (name "VCC+") (number "4"))
+        (pin power_in line (at -12.7 -8.89 0) (length 2.54) (name "VCC-") (number "11"))
+        ; Op-amp A
+        (pin input line (at -12.7 6.35 0) (length 2.54) (name "1IN+") (number "3"))
+        (pin input line (at -12.7 5.08 0) (length 2.54) (name "1IN-") (number "2"))
+        (pin output line (at 12.7 5.08 180) (length 2.54) (name "1OUT") (number "1"))
+        ; Op-amp B
+        (pin input line (at -12.7 2.54 0) (length 2.54) (name "2IN+") (number "5"))
+        (pin input line (at -12.7 1.27 0) (length 2.54) (name "2IN-") (number "6"))
+        (pin output line (at 12.7 1.27 180) (length 2.54) (name "2OUT") (number "7"))
+        ; Op-amp C
+        (pin input line (at -12.7 -1.27 0) (length 2.54) (name "3IN+") (number "10"))
+        (pin input line (at -12.7 -2.54 0) (length 2.54) (name "3IN-") (number "9"))
+        (pin output line (at 12.7 -2.54 180) (length 2.54) (name "3OUT") (number "8"))
+        ; Op-amp D
+        (pin input line (at -12.7 -5.08 0) (length 2.54) (name "4IN+") (number "12"))
+        (pin input line (at -12.7 -6.35 0) (length 2.54) (name "4IN-") (number "13"))
+        (pin output line (at 12.7 -6.35 180) (length 2.54) (name "4OUT") (number "14"))
+      )
+    )
+  )
+
+  ; ================================================================
+  ; DESIGN NOTES
+  ; ================================================================
+
+  (text "EURORACK VCO MODULE - Architecture Overview\n\nSIGNAL FLOW:\n  [1V/oct In] --> [Pre-amp / Summing] --> [Exp Converter] --> [VCO Core] --> [Wave Outs]\n        |                ^\n        |                |\n  [Octave Sw]       [FM Input]\n        |                ^\n        v                |\n  [Coarse/Fine Tune] -> [Mixer]\n\nKEY CHALLENGES:\n  1. 1V/oct tracking accuracy (target: < 5 cents over 6 octaves)\n  2. Temperature stability (exponential converter is heart of pitch CV)\n  3. Low noise output (better than -90 dBV typical)\n  4. Clean waveforms (especially triangle linearity, saw reset)\n\nTEMPCO RESISTOR (R_TEMPCO):\n  Critical component - 1k @ +3300ppm/°C\n  Compensates for VBE drift in BJT exponential converter\n  Recommended: KOA RK73B series or Vishay PTF-style"
+    (at 25.4 25.4 0)
+    (effects (font (size 1.5 1.5)) (justify left))
+    (uuid "vco-note-0001"))
+
+  ; Power symbols
+  (symbol (lib_id "power:+12V") (at 50.8 50.8 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "vco-pwr-0001")
+    (property "Reference" "#PWR0401" (at 50.8 47.752 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+12V" (at 50.8 47.752 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_id "power:-12V") (at 76.2 50.8 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "vco-pwr-0002")
+    (property "Reference" "#PWR0402" (at 76.2 47.752 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "-12V" (at 76.2 47.752 0) (effects (font (size 1.27 1.27))))
+  )
+
+  (symbol (lib_id "power:GND") (at 63.5 152.4 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "vco-gnd-0001")
+    (property "Reference" "#PWR0403" (at 63.5 158.75 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND" (at 63.5 157.48 0) (effects (font (size 1.27 1.27))))
+  )
+
+  ; ================================================================
+  ; MAIN COMPONENTS
+  ; ================================================================
+
+  ; VCO Core (U1)
+  (symbol (lib_id "Alfa:AS3340") (at 152.4 101.6 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "vco-u1-0001")
+    (property "Reference" "U1" (at 142.24 83.82 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "AS3340" (at 152.4 83.82 0) (effects (font (size 1.5 1.5))))
+  )
+
+  ; Waveform Conditioning Op-Amps (U2)
+  (symbol (lib_id "TI:TL074") (at 215.9 88.9 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "vco-u2-0001")
+    (property "Reference" "U2" (at 215.9 76.2 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "TL074" (at 215.9 101.6 0) (effects (font (size 1.5 1.5))))
+  )
+
+  ; CV Summing Op-Amp (U3)
+  (symbol (lib_id "TI:TL074") (at 88.9 127.0 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "vco-u3-0001")
+    (property "Reference" "U3" (at 88.9 114.3 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "TL074" (at 88.9 139.7 0) (effects (font (size 1.5 1.5))))
+  )
+
+  ; Sine Wave Shaper VCA (U4)
+  (symbol (lib_id "Alfa:AS3360") (at 88.9 177.8 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "vco-u4-0001")
+    (property "Reference" "U4" (at 88.9 165.1 0) (effects (font (size 1.5 1.5))))
+    (property "Value" "AS3360" (at 88.9 190.5 0) (effects (font (size 1.5 1.5))))
+  )
+
+  ; ================================================================
+  ; CRITICAL NETS
+  ; ================================================================
+
+  (global_label "CV_1V_PER_OCT" (shape input) (at 60.96 110.49 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "vco-lbl-0001"))
+  (global_label "CV_FM_IN" (shape input) (at 60.96 113.03 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "vco-lbl-0002"))
+  (global_label "CV_PWM" (shape input) (at 60.96 115.57 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "vco-lbl-0003"))
+  (global_label "SYNC_IN" (shape input) (at 60.96 118.11 180)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid "vco-lbl-0004"))
+
+  (global_label "AUDIO_SAW" (shape output) (at 243.84 99.06 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "vco-lbl-0010"))
+  (global_label "AUDIO_TRI" (shape output) (at 243.84 101.6 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "vco-lbl-0011"))
+  (global_label "AUDIO_PULSE" (shape output) (at 243.84 104.14 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "vco-lbl-0012"))
+  (global_label "AUDIO_SINE" (shape output) (at 116.84 175.26 0)
+    (effects (font (size 1.27 1.27)) (justify left))
+    (uuid "vco-lbl-0013"))
+
+  ; ================================================================
+  ; CRITICAL DESIGN NOTES
+  ; ================================================================
+
+  (text "1V/OCTAVE TRACKING:\n\nExp Converter Stage:\n- Matched transistor pair (LM394 or BC847BS)\n- 1k +3300ppm/K tempco resistor (R_TC)\n- Trim pots:\n  * SCALE (1V/oct): R_scale = 18k 25-turn\n  * OFFSET (note): R_offset = 100k 25-turn\n  * HF_TRACK (high freq): R_hf = 1M trim\n\nCALIBRATION PROCEDURE:\n1. Patch known 0V CV - set OFFSET for desired note (e.g., A2 = 110Hz)\n2. Patch 3V CV - adjust SCALE for note 3 octaves up (A5 = 880Hz)\n3. Iterate steps 1-2 until both points are correct\n4. Patch 5V CV - adjust HF_TRACK for note 5 octaves up\n5. Verify all octaves within 5 cents tolerance\n\nThermal Considerations:\n- Place R_TC physically touching exp pair transistors\n- Thermal epoxy mount preferred\n- Avoid placement near heat sources (power regs, big resistors)"
+    (at 25.4 175.26 0)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid "vco-note-0002"))
+
+  (text "POWER SUPPLY DECOUPLING:\n\nPer IC:\n- 100 nF X7R 0805 close to each VCC pin\n- 10 uF tantalum bulk per supply rail (one per module)\n\nGround Strategy:\n- Single-point ground at power connector\n- Separate analog and digital grounds (none here - pure analog)\n- No ground loops between sections\n\nNoise Mitigation:\n- Star ground for sensitive nodes (CV summing, exp converter)\n- Shielded cable to front panel for CV inputs\n- Keep audio outputs away from CV traces"
+    (at 25.4 220.98 0)
+    (effects (font (size 1.0 1.0)) (justify left))
+    (uuid "vco-note-0003"))
+
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)

@@ -1,0 +1,46 @@
+{
+  "agent": "python -m agent_bench.agents.pcb",
+  "summary": {
+    "count": 1,
+    "passed": 0,
+    "mean": 54.92,
+    "by_level": {
+      "medium": 54.92
+    },
+    "pass_at": 70.0
+  },
+  "tasks": [
+    {
+      "id": "motor_speed",
+      "title": "PWM 电机调速",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Motor Speed Controller",
+      "score": 54.92,
+      "max": 100.0,
+      "passed": false,
+      "error": null,
+      "elapsed_s": 494.714,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 41.25,
+          "max": 45.0,
+          "detail": "参考图 12 个元件，对上 11 个。还缺 switch SW_NIDEC_CAS-120A1 ×1"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 9.17,
+          "max": 10.0,
+          "detail": "提交 12 个元件，其中 11 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 4.5,
+          "max": 45.0,
+          "detail": "参考图 10 个网络，对上 1 个"
+        }
+      ]
+    }
+  ]
+}

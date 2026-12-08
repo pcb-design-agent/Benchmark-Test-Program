@@ -1,0 +1,46 @@
+{
+  "agent": "python -m agent_bench.agents.pcb",
+  "summary": {
+    "count": 1,
+    "passed": 0,
+    "mean": 51.67,
+    "by_level": {
+      "easy": 51.67
+    },
+    "pass_at": 70.0
+  },
+  "tasks": [
+    {
+      "id": "voltage_divider",
+      "title": "电阻分压",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Divider",
+      "score": 51.67,
+      "max": 100.0,
+      "passed": false,
+      "error": null,
+      "elapsed_s": 102.214,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 30.0,
+          "max": 45.0,
+          "detail": "参考图 3 个元件，对上 2 个。还缺 source 5 ×1"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 6.67,
+          "max": 10.0,
+          "detail": "提交 3 个元件，其中 2 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 15.0,
+          "max": 45.0,
+          "detail": "参考图 3 个网络，对上 1 个"
+        }
+      ]
+    }
+  ]
+}

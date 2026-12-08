@@ -1,0 +1,116 @@
+{
+  "components": [
+    {
+      "ref": "J1",
+      "type": "connector",
+      "value": "PWR"
+    },
+    {
+      "ref": "U1",
+      "type": "timer",
+      "value": "NA555P"
+    },
+    {
+      "ref": "R1",
+      "type": "resistor",
+      "value": "1M"
+    },
+    {
+      "ref": "R2",
+      "type": "resistor",
+      "value": "1M"
+    },
+    {
+      "ref": "C1",
+      "type": "capacitor",
+      "value": "1.5nF"
+    },
+    {
+      "ref": "C2",
+      "type": "capacitor",
+      "value": "0.01uF"
+    },
+    {
+      "ref": "R3",
+      "type": "resistor",
+      "value": "470"
+    },
+    {
+      "ref": "D1",
+      "type": "led",
+      "value": "Red"
+    },
+    {
+      "ref": "GND1",
+      "type": "ground",
+      "value": "GND"
+    }
+  ],
+  "connections": [
+    [
+      "J1.1",
+      "U1.8"
+    ],
+    [
+      "J1.1",
+      "U1.4"
+    ],
+    [
+      "J1.1",
+      "R1.1"
+    ],
+    [
+      "R1.2",
+      "U1.7"
+    ],
+    [
+      "R1.2",
+      "R2.1"
+    ],
+    [
+      "R2.2",
+      "U1.6"
+    ],
+    [
+      "R2.2",
+      "U1.2"
+    ],
+    [
+      "U1.6",
+      "C1.1"
+    ],
+    [
+      "C1.2",
+      "GND1.1"
+    ],
+    [
+      "J1.2",
+      "GND1.1"
+    ],
+    [
+      "U1.1",
+      "GND1.1"
+    ],
+    [
+      "U1.5",
+      "C2.1"
+    ],
+    [
+      "C2.2",
+      "GND1.1"
+    ],
+    [
+      "U1.3",
+      "R3.1"
+    ],
+    [
+      "R3.2",
+      "D1.A"
+    ],
+    [
+      "D1.K",
+      "GND1.1"
+    ]
+  ],
+  "outputs": {}
+}

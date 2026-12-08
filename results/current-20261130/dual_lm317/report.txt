@@ -1,0 +1,7 @@
+dual_lm317           hard     功能      8.2/100  未过
+  - 元件覆盖: 4.6/45  参考图 49 个元件，对上 5 个。还缺 capacitor 0.001 ×1、capacitor 1e-05 ×1、capacitor 1e-06 ×4、capacitor 1e-07 ×1、connector CONN ×2、diode 1N4148 ×4、diode AMMETER_V ×1、diode VOLTMETER ×1
+  - 没有多余元件: 3.6/10  提交 14 个元件，其中 5 个能在参考图里找到
+  - 网络一致: 0.0/45  参考图 20 个网络，对上 0 个
+
+平均 8.2    通过 0/1    及格线 70
+hard 8.2

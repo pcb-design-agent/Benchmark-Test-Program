@@ -1,0 +1,27 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T045151-6c73a8e9
+
+completed
+桥式整流原理图已画好。ERC 通过,0 错误、0 警告,`verify_design` 也通过。ngspice 没有安装,所以电路没有仿真过。
+
+文件路径:`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T045151-6c73a8e9\projects\bridge_rectifier\bridge_rectifier.kicad_sch`
+
+**元件**
+- V1、V2:`Simulation_SPICE:VDC`,Value 为 12V。
+- D1 到 D4:`Diode:1N4007`,Value 为 1N4007。
+- C1:`Device:C_Polarized`,Value 为 4000µF。
+- R1:`Device:R`,Value 为 1k。
+- GND:用 `power:GND` 符号,并加了 PWR_FLAG。
+
+**网络**
+- AC1:V1 的正极、D1 的阳极、D3 的阴极。
+- AC2:V2 的正极、D2 的阳极、D4 的阴极。
+- 直流正(DCP):D1 和 D2 的阴极、C1 的正极、R1 的一端。
+- GND(直流负):D3 和 D4 的阳极、C1 的负极、R1 的另一端。
+- V1 和 V2 的负极接在一起,网络名为 VSRC_MID。
+
+**需要你确认的选择**
+- 你没有说两只电压源另一端怎么接。我把它们的负极接在一起,没有接地。这样两个交流角之间是 24V,桥的直流负端独立接 GND。如果参考图是把两个负极都接地,网络会不一样。
+- 4000µF 用了极性电容符号 `C_Polarized`。如果参考图用的是普通电容 `Device:C`,元件种类会对不上。
+Files (bridge_rectifier): bridge_rectifier.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every required rule matches the current schematic.

@@ -1,0 +1,46 @@
+{
+  "components": [
+    {
+      "ref": "J1",
+      "type": "connector",
+      "value": "IN"
+    },
+    {
+      "ref": "R1",
+      "type": "resistor",
+      "value": "1k"
+    },
+    {
+      "ref": "C1",
+      "type": "capacitor",
+      "value": "1uF"
+    },
+    {
+      "ref": "GND1",
+      "type": "ground",
+      "value": "GND"
+    }
+  ],
+  "connections": [
+    [
+      "J1.1",
+      "R1.1"
+    ],
+    [
+      "R1.2",
+      "C1.1"
+    ],
+    [
+      "C1.2",
+      "GND1.1"
+    ],
+    [
+      "J1.2",
+      "GND1.1"
+    ]
+  ],
+  "outputs": {
+    "VIN": "J1.1",
+    "VOUT": "R1.2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "led_blink_555",
+  "title": "555 闪灯",
+  "level": "medium",
+  "tier": "功能",
+  "prompt": "用 NA555P 画一张无稳态闪灯原理图。电源从一只两脚螺丝端子进入。\n555 的 GND 脚接地，RESET 和 VCC 接端子的正端。\n一只 1MΩ 从正端接到 DISCH，另一只 1MΩ 从 DISCH 接到 THRES。TRIG 与 THRES 相连。\n1.5nF 从 THRES 接到地。0.01µF 从 CONT 接到地。\nOUT 经 470Ω 接到 LED 阳极，LED 阴极接地。\n\n请画出 KiCad 原理图，保存到命令行 --out 给出的文件。\n评分直接读取这份原理图，和 benchmark 里的参考原理图对照：元件种类、取值，以及它们连成的网络。\n电源和地用 KiCad 电源符号。取值写在符号的 Value 里。"
+}

@@ -1,0 +1,52 @@
+{
+  "components": [
+    {
+      "ref": "V1",
+      "type": "source",
+      "value": "5V"
+    },
+    {
+      "ref": "SW1",
+      "type": "switch",
+      "value": "SW"
+    },
+    {
+      "ref": "R1",
+      "type": "resistor",
+      "value": "330"
+    },
+    {
+      "ref": "D1",
+      "type": "led",
+      "value": "LED"
+    },
+    {
+      "ref": "GND1",
+      "type": "ground",
+      "value": "GND"
+    }
+  ],
+  "connections": [
+    [
+      "V1.+",
+      "SW1.1"
+    ],
+    [
+      "SW1.2",
+      "R1.1"
+    ],
+    [
+      "R1.2",
+      "D1.A"
+    ],
+    [
+      "D1.K",
+      "GND1.1"
+    ],
+    [
+      "V1.-",
+      "GND1.1"
+    ]
+  ],
+  "outputs": {}
+}

@@ -1,0 +1,84 @@
+{
+  "components": [
+    {
+      "ref": "U1",
+      "type": "ic",
+      "value": "STUSB4500"
+    },
+    {
+      "ref": "U2",
+      "type": "ic",
+      "value": "SIC477"
+    },
+    {
+      "ref": "L1",
+      "type": "inductor",
+      "value": "4.7uH"
+    },
+    {
+      "ref": "J1",
+      "type": "connector",
+      "value": "USB-C"
+    },
+    {
+      "ref": "J2",
+      "type": "connector",
+      "value": "Nano-Fit"
+    },
+    {
+      "ref": "J3",
+      "type": "connector",
+      "value": "QWIIC"
+    },
+    {
+      "ref": "U3",
+      "type": "regulator",
+      "value": "5V"
+    },
+    {
+      "ref": "U4",
+      "type": "regulator",
+      "value": "3.3V"
+    },
+    {
+      "ref": "GND1",
+      "type": "ground",
+      "value": "GND"
+    }
+  ],
+  "connections": [
+    [
+      "U1.1",
+      "GND1.1"
+    ],
+    [
+      "U2.1",
+      "GND1.1"
+    ],
+    [
+      "L1.1",
+      "GND1.1"
+    ],
+    [
+      "J1.1",
+      "GND1.1"
+    ],
+    [
+      "J2.1",
+      "GND1.1"
+    ],
+    [
+      "J3.1",
+      "GND1.1"
+    ],
+    [
+      "U3.1",
+      "GND1.1"
+    ],
+    [
+      "U4.1",
+      "GND1.1"
+    ]
+  ],
+  "outputs": {}
+}

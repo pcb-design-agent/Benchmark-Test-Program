@@ -1,0 +1,45 @@
+{
+  "components": [
+    {
+      "ref": "V1",
+      "type": "source",
+      "value": "5V"
+    },
+    {
+      "ref": "R1",
+      "type": "resistor",
+      "value": "1k"
+    },
+    {
+      "ref": "R2",
+      "type": "resistor",
+      "value": "1k"
+    },
+    {
+      "ref": "GND1",
+      "type": "ground",
+      "value": "GND"
+    }
+  ],
+  "connections": [
+    [
+      "V1.+",
+      "R1.1"
+    ],
+    [
+      "R1.2",
+      "R2.1"
+    ],
+    [
+      "R2.2",
+      "GND1.1"
+    ],
+    [
+      "V1.-",
+      "GND1.1"
+    ]
+  ],
+  "outputs": {
+    "VOUT": "R1.2"
+  }
+}

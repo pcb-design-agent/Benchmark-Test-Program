@@ -1,0 +1,27 @@
+{
+  "agent": "python -m agent_bench.agents.pcb",
+  "summary": {
+    "count": 1,
+    "passed": 0,
+    "mean": 0.0,
+    "by_level": {
+      "hard": 0.0
+    },
+    "pass_at": 70.0
+  },
+  "tasks": [
+    {
+      "id": "usb_c_pd",
+      "title": "USB-C 12V 电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/usb-c-power-adapter",
+      "score": 0.0,
+      "max": 100.0,
+      "passed": false,
+      "error": "agent 退出码 1: The model API returned 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChaWRyM3JK6Fj7964y1jS\"}",
+      "elapsed_s": 0.32,
+      "items": []
+    }
+  ]
+}

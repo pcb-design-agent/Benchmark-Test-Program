@@ -1,0 +1,7 @@
+{
+  "id": "simple_led",
+  "title": "按键点亮 LED",
+  "level": "easy",
+  "tier": "功能",
+  "prompt": "画一张按键点亮 LED 的原理图，可以用层次图纸。电池用 Battery_Cell。\n电池正极接轻触按键 SW_PUSH，按键再接电阻，电阻再接 LED 阳极。\nLED 阴极和电池负极都在 GND 上。电阻没有规定欧姆数，Value 写 R。\n\n请画出 KiCad 原理图，保存到命令行 --out 给出的文件。\n评分直接读取这份原理图，和 benchmark 里的参考原理图对照：元件种类、取值，以及它们连成的网络。\n电源和地用 KiCad 电源符号。取值写在符号的 Value 里。"
+}

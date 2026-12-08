@@ -1,0 +1,7 @@
+{
+  "id": "led_array",
+  "title": "三路 LED 驱动",
+  "level": "medium",
+  "tier": "功能",
+  "prompt": "画一张三路 LED 驱动原理图，电源用 Battery_Cell。\n每一路有一只 BC547、一只 10kΩ、一只 470Ω 和三只 LED。\n10kΩ 接到基极。470Ω 串三只 LED，阴极朝向集电极那一侧。\n另外放三只电容，Value 写 C。电池负极接地。\n\n请画出 KiCad 原理图，保存到命令行 --out 给出的文件。\n评分直接读取这份原理图，和 benchmark 里的参考原理图对照：元件种类、取值，以及它们连成的网络。\n电源和地用 KiCad 电源符号。取值写在符号的 Value 里。"
+}

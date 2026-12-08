@@ -1,0 +1,7 @@
+{
+  "id": "open_psu",
+  "title": "0–30V 线性电源",
+  "level": "hard",
+  "tier": "架构",
+  "prompt": "为一台 0–30V、0–3A 的线性实验电源列出可评分的电路。它要能接到变压器、电压电位器和电流电位器，所以板上至少要有四个连接器。\n必须包含：四只整流二极管、一只保险丝、基准源 MAX874、两只 TL081、至少两只 NPN、一只 PNP、一只稳压二极管、一只指示 LED，以及地。\n每只元件至少要有一只引脚接入某个网络。这是架构检查，不要求复现 openPSU 的整张网表。\n\n引脚约定（提交时必须遵守）：\n- 连接写成 [\"参考名.引脚\", \"参考名.引脚\"]。outputs 是 {\"网络名\": \"参考名.引脚\"}。\n- 电阻、电容、开关、蜂鸣器、扬声器、电机、保险丝、电感、连接器：引脚 1 和 2。电解电容 1 为正。\n- 二极管和 LED：1 或 A 为阳极，2 或 K 为阴极。\n- NPN / PNP：1 或 C 集电极，2 或 B 基极，3 或 E 发射极。\n- 电压源：1 或 + 为正，2 或 - 为负。地和电源符号只有引脚 1。\n- 电位器：1 和 2 是两端，3 或 W 是滑动端。\n- 555：标准引脚 1 GND、2 TRIG、3 OUT、4 RESET、5 CTRL、6 THR、7 DIS、8 VCC。\n- 78xx：1 IN、2 GND、3 OUT。LM317：1 ADJ、2 OUT、3 IN。\n- L293：1 EN1、3 OUT1、6 OUT2、8 VS、16 VCC。\n类型可用 resistor、capacitor、diode、led、npn、pnp、switch、buzzer、speaker、motor、fuse、inductor、connector、pot、source、ground、power、ic、zener。型号写在 value 里。"
+}

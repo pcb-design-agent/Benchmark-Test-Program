@@ -1,0 +1,464 @@
+{
+  "agent": "python -m agent_bench.agents.gold",
+  "summary": {
+    "count": 14,
+    "passed": 10,
+    "mean": 78.43,
+    "by_level": {
+      "easy": 75.0,
+      "medium": 100.0,
+      "hard": 49.52
+    },
+    "pass_at": 70.0
+  },
+  "tasks": [
+    {
+      "id": "voltage_divider",
+      "title": "电阻分压",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Divider",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.068,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个元件，对上 3 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 3 个元件，其中 3 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个网络，对上 3 个"
+        }
+      ]
+    },
+    {
+      "id": "low_pass_filter",
+      "title": "RC 低通",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Low Pass Filter",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.061,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个元件，对上 3 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 3 个元件，其中 3 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个网络，对上 3 个"
+        }
+      ]
+    },
+    {
+      "id": "simple_led",
+      "title": "按键点亮 LED",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Simple LED Circuit",
+      "score": 0.0,
+      "max": 100.0,
+      "passed": false,
+      "error": null,
+      "elapsed_s": 0.062,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 4 个元件，对上 0 个。还缺 led LED ×1、resistor R ×1、source BATTERY_CELL ×1、switch SW_PUSH ×1"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 0.0,
+          "max": 10.0,
+          "detail": "提交 0 个元件，其中 0 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 4 个网络，对上 0 个"
+        }
+      ]
+    },
+    {
+      "id": "buzzer_alarm",
+      "title": "三极管蜂鸣器",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Buzzer Alarm",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.067,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 5 个元件，对上 5 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 5 个元件，其中 5 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 5 个网络，对上 5 个"
+        }
+      ]
+    },
+    {
+      "id": "led_blink_555",
+      "title": "555 闪灯",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/LED Blink Using IC555",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.063,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个元件，对上 8 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 8 个元件，其中 8 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 7 个网络，对上 7 个"
+        }
+      ]
+    },
+    {
+      "id": "bridge_rectifier",
+      "title": "桥式整流",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Bridge Rectifier",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.068,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个元件，对上 8 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 8 个元件，其中 8 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 5 个网络，对上 5 个"
+        }
+      ]
+    },
+    {
+      "id": "voltage_regulator",
+      "title": "5V 线性电源",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Regulator",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.069,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 11 个元件，对上 11 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 11 个元件，其中 11 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 6 个网络，对上 6 个"
+        }
+      ]
+    },
+    {
+      "id": "led_array",
+      "title": "三路 LED 驱动",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/LED Circuit",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.065,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 22 个元件，对上 22 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 22 个元件，其中 22 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个网络，对上 8 个"
+        }
+      ]
+    },
+    {
+      "id": "metronome",
+      "title": "555 节拍器",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/METRONOME",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.075,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 9 个元件，对上 9 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 9 个元件，其中 9 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个网络，对上 8 个"
+        }
+      ]
+    },
+    {
+      "id": "motor_speed",
+      "title": "PWM 电机调速",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Motor Speed Controller",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.07,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 12 个元件，对上 12 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 12 个元件，其中 12 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 10 个网络，对上 10 个"
+        }
+      ]
+    },
+    {
+      "id": "dual_lm317",
+      "title": "LM317 可调限流电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/DualLM317BenchSupply",
+      "score": 43.06,
+      "max": 100.0,
+      "passed": false,
+      "error": null,
+      "elapsed_s": 0.07,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 33.06,
+          "max": 45.0,
+          "detail": "参考图 49 个元件，对上 36 个。还缺 ic DP6T ×1、resistor 10 ×9、resistor 100 ×3"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 36 个元件，其中 36 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 20 个网络，对上 0 个"
+        }
+      ]
+    },
+    {
+      "id": "open_psu",
+      "title": "0–30V 线性电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/openPSU",
+      "score": 55.0,
+      "max": 100.0,
+      "passed": false,
+      "error": null,
+      "elapsed_s": 0.071,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 85 个元件，对上 85 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 85 个元件，其中 85 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 37 个网络，对上 0 个"
+        }
+      ]
+    },
+    {
+      "id": "usb_c_pd",
+      "title": "USB-C 12V 电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/usb-c-power-adapter",
+      "score": 0.0,
+      "max": 100.0,
+      "passed": false,
+      "error": null,
+      "elapsed_s": 0.064,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 122 个元件，对上 0 个。还缺 capacitor C_100N_50V_X8L_0402 ×7、capacitor C_10U_0805_35V ×4、capacitor C_10U_25V_0603 ×4、capacitor C_1N2_50V_0402 ×2、capacitor C_1U_25V_0402 ×7、capacitor C_22U_25V_0805 ×10、capacitor C_270P_25V_0402 ×1、capacitor C_33N_0402 ×1"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 0.0,
+          "max": 10.0,
+          "detail": "提交 0 个元件，其中 0 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 38 个网络，对上 0 个"
+        }
+      ]
+    },
+    {
+      "id": "eurorack_vco",
+      "title": "Eurorack VCO",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/Eurorack-VCO-Module",
+      "score": 100.0,
+      "max": 100.0,
+      "passed": true,
+      "error": null,
+      "elapsed_s": 0.069,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 4 个元件，对上 4 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 4 个元件，其中 4 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 0 个网络，对上 0 个"
+        }
+      ]
+    }
+  ]
+}

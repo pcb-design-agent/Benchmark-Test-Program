@@ -1,0 +1,30 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T000450-ed8fd959
+
+tool_error
+原理图已经写好,但有两处与你的要求不符:没能用 KiCad 电源符号,ERC 也没通过。ngspice 没跑成,因为这台机器找不到 ngspice 程序,所以没有仿真结果。
+
+**文件:** `C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T000450-ed8fd959\projects\design\design.kicad_sch`。我只用了 create_project 和 write_schematic 等工具,没有自己指定输出路径,由评测环境把这个文件复制到 `--out`。
+
+**电路连接**
+- **输入:** J1(DC_IN)的 1 脚接 VIN,2 脚接 GND。VIN 同时接 U2 的输入脚和 C1(100n)。
+- **限流级(U2,LM317):** U2 的输出脚(ILIM_OUT)经过限流电阻接到调整脚(ILIM_ADJ),ILIM_ADJ 又接 U1 的输入脚。
+  - 旋转开关 SW1(1×3)选择 R2=12 Ω、R3=2.4 Ω、R4=1.2 Ω 三档,对应 I=1.25/R 约 0.10 A、0.52 A、1.04 A。
+  - 开关 SW2(SPST,值为 BYPASS)直接跨在 U2 的输出脚和调整脚之间,用来旁路限流。
+- **调压级(U1,LM317):** R1=240 Ω 接在 U1 的输出脚和调整脚之间。电位器 RV1=5k 的滑动端接调整脚,3 脚接 GND,1 脚悬空。U1 的输出脚(VOUT)接 J2(DC_OUT)的 1 脚,J2 的 2 脚接 GND。
+- **去耦电容:** 另加了 C2(100n,接在 ILIM_ADJ 对地)和 C3(10u,接在 VOUT 对地)。你的要求里没有写这三个电容。C1 和 C2 是因为 verify_design 的去耦规则要求稳压器电源脚有对地电容,C3 是输出滤波。如果参考图里没有它们,可以删掉。
+
+**检查结果**
+- **电源符号:** 生成器拒绝 `power:GND`、`power:PWR_FLAG` 这类符号,报错 "power symbols are not supported by this generator"。所以我用名为 `VIN` 和 `GND` 的网络标签代替,取值写在各元件的 Value 里。
+- **ERC:** 未通过,有 2 个错误,都是 U1 和 U2 的输入脚 "power_pin_not_driven"。原因是没有 PWR_FLAG,这个生成器又不能放电源符号。这是电源符号缺失带来的限制,不是接线错误。
+- **verify_design:** 通过,6 条规则全部满足。
+- **SPICE 网络表:** 已导出,但里面只有电阻和电容,LM317 没有模型。
+- **ngspice 仿真:** 没有运行成功。
+- **PCB:** 你只要求了原理图,所以没有生成 PCB。
+
+**其他注意**
+- SW1 没有封装。
+- 开关 SW2 闭合时,U2 的输出脚和调整脚被短接,U2 实际上不再限流。
+Files (design): design.kicad_sch.
+ERC not checked for the current revision; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every retrieved rule matches the current schematic.
+Unresolved tool errors: run_ngspice: Program ngspice was not found
