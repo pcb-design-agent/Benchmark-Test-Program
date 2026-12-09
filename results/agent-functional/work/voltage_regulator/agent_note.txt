@@ -1,0 +1,23 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T192724-d010db23
+exit_reason: passed
+
+completed
++5V 线性电源原理图已画好并保存。ERC 为 0 错误、0 警告，verify_design 全部通过。没有做 SPICE 仿真，因为你没给输入交流电压，我不想自己编一个数值。
+
+文件路径：`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T192724-d010db23\projects\design\design.kicad_sch`
+
+- **输入端子 J1**：两脚螺丝端子，接桥式整流的两个交流端。
+- **整流桥**：D1–D4，Value 都是 `D`。D1、D2 的阴极接整流正，D3、D4 的阳极接地，所以直流负端就是 GND。
+- **滤波**：2200µF 接在整流正与地之间，我用的是极性电容，正极接整流正。
+- **稳压**：L7805 输入接整流正，地脚接 GND，输出是 +5V。
+- **输出滤波**：10µF 从 +5V 接到地，同样是极性电容，正极接 +5V。
+- **指示灯**：330Ω 与 LED 串联在 +5V 与地之间，LED 阴极接地。
+- **输出端子 J2**：两脚螺丝端子，引脚 1 接 +5V，引脚 2 接 GND。
+- **电源符号**：GND 和 +5V 用 KiCad 电源符号。整流正和 GND 各加了一个 PWR_FLAG，ERC 才认为这两个网络有电源驱动。
+
+两只电容用的是极性电容符号（`Device:C_Polarized`），你没指定类型。如果参考原理图用的是普通电容符号，这两个元件的种类会对不上。
+
+我没有加封装，也没有生成 PCB，因为你只要原理图。
+Files (design): design.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every required rule matches the current schematic.

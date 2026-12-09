@@ -1,0 +1,1052 @@
+{
+  "subject": "agent",
+  "mode": "reference",
+  "agent": "python -m agent_bench.agents.pcb (latest: iter4 + hard-v5 + openpsu-v6)",
+  "summary": {
+    "count": 14,
+    "passed": 9,
+    "raw_passed": 9,
+    "mean": 67.42,
+    "by_level": {
+      "easy": 89.5,
+      "medium": 75.59,
+      "hard": 33.08
+    },
+    "pass_at": 70.0
+  },
+  "tool_versions": {
+    "kicad-cli": {
+      "path": "",
+      "version": ""
+    },
+    "ngspice": {
+      "path": "",
+      "version": ""
+    }
+  },
+  "tasks": [
+    {
+      "id": "voltage_divider",
+      "title": "电阻分压",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Divider",
+      "raw_score": 85.0,
+      "score": 85.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": true,
+      "functional_problems": [],
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192517-099efd0b",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 12,
+          "output_tokens": 1988,
+          "cache_read_input_tokens": 41029,
+          "cache_creation_input_tokens": 13401
+        },
+        "elapsed_s": 18.097,
+        "tool_time_s": 4.389,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "pass",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 5,
+        "tool_call_count": 8,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 18.321,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个元件，对上 3 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 3 个元件，其中 3 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 30.0,
+          "max": 45.0,
+          "detail": "参考图 3 个网络，对上 2 个"
+        }
+      ]
+    },
+    {
+      "id": "low_pass_filter",
+      "title": "RC 低通",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Low Pass Filter",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192535-4d4d5924",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 12,
+          "output_tokens": 1915,
+          "cache_read_input_tokens": 49027,
+          "cache_creation_input_tokens": 4977
+        },
+        "elapsed_s": 21.768,
+        "tool_time_s": 8.293,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "pass",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 5,
+        "tool_call_count": 9,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 21.972,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个元件，对上 3 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 3 个元件，其中 3 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个网络，对上 3 个"
+        }
+      ]
+    },
+    {
+      "id": "simple_led",
+      "title": "按键点亮 LED",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Simple LED Circuit",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192557-f79085b7",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 1448,
+          "cache_read_input_tokens": 37292,
+          "cache_creation_input_tokens": 4382
+        },
+        "elapsed_s": 17.177,
+        "tool_time_s": 5.741,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 4,
+        "tool_call_count": 8,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 17.374,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 4 个元件，对上 4 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 4 个元件，其中 4 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 4 个网络，对上 4 个"
+        }
+      ]
+    },
+    {
+      "id": "buzzer_alarm",
+      "title": "三极管蜂鸣器",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Buzzer Alarm",
+      "raw_score": 73.0,
+      "score": 73.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192614-08c4bc88",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 1490,
+          "cache_read_input_tokens": 37244,
+          "cache_creation_input_tokens": 3911
+        },
+        "elapsed_s": 17.421,
+        "tool_time_s": 4.944,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 4,
+        "tool_call_count": 7,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 17.639,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 5 个元件，对上 5 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 5 个元件，其中 5 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 18.0,
+          "max": 45.0,
+          "detail": "参考图 5 个网络，对上 2 个"
+        }
+      ]
+    },
+    {
+      "id": "led_blink_555",
+      "title": "555 闪灯",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/LED Blink Using IC555",
+      "raw_score": 87.14,
+      "score": 87.14,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192632-c65710ae",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 1754,
+          "cache_read_input_tokens": 37335,
+          "cache_creation_input_tokens": 5039
+        },
+        "elapsed_s": 20.223,
+        "tool_time_s": 7.951,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 4,
+        "tool_call_count": 6,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 20.441,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个元件，对上 8 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 8 个元件，其中 8 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 32.14,
+          "max": 45.0,
+          "detail": "参考图 7 个网络，对上 5 个"
+        }
+      ]
+    },
+    {
+      "id": "bridge_rectifier",
+      "title": "桥式整流",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Bridge Rectifier",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192652-3dda5f69",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 12,
+          "output_tokens": 3649,
+          "cache_read_input_tokens": 53462,
+          "cache_creation_input_tokens": 7673
+        },
+        "elapsed_s": 31.285,
+        "tool_time_s": 6.299,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "pass",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 5,
+        "tool_call_count": 10,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 31.473,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个元件，对上 8 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 8 个元件，其中 8 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 5 个网络，对上 5 个"
+        }
+      ]
+    },
+    {
+      "id": "voltage_regulator",
+      "title": "5V 线性电源",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Regulator",
+      "raw_score": 77.5,
+      "score": 77.5,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192724-d010db23",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 2353,
+          "cache_read_input_tokens": 38623,
+          "cache_creation_input_tokens": 6017
+        },
+        "elapsed_s": 25.986,
+        "tool_time_s": 9.844,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 4,
+        "tool_call_count": 8,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 26.173,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 11 个元件，对上 11 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 11 个元件，其中 11 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 22.5,
+          "max": 45.0,
+          "detail": "参考图 6 个网络，对上 3 个"
+        }
+      ]
+    },
+    {
+      "id": "led_array",
+      "title": "三路 LED 驱动",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/LED Circuit",
+      "raw_score": 55.0,
+      "score": 55.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": false,
+      "passed": false,
+      "functional_passed": true,
+      "functional_problems": [],
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": false,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192750-6a71082c",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 3091,
+          "cache_read_input_tokens": 39669,
+          "cache_creation_input_tokens": 6692
+        },
+        "elapsed_s": 25.353,
+        "tool_time_s": 5.248,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "insufficient_conditions",
+          "ngspice": true
+        },
+        "model_turn_count": 4,
+        "tool_call_count": 7,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 25.541,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 22 个元件，对上 22 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 22 个元件，其中 22 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 8 个网络，对上 0 个"
+        }
+      ]
+    },
+    {
+      "id": "metronome",
+      "title": "555 节拍器",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/METRONOME",
+      "raw_score": 80.0,
+      "score": 80.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192816-8123ed6e",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 2595,
+          "cache_read_input_tokens": 38986,
+          "cache_creation_input_tokens": 6035
+        },
+        "elapsed_s": 22.64,
+        "tool_time_s": 5.527,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 4,
+        "tool_call_count": 8,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 22.837,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 9 个元件，对上 9 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 9 个元件，其中 9 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 25.0,
+          "max": 45.0,
+          "detail": "参考图 9 个网络，对上 5 个"
+        }
+      ]
+    },
+    {
+      "id": "motor_speed",
+      "title": "PWM 电机调速",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Motor Speed Controller",
+      "raw_score": 53.88,
+      "score": 53.88,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": false,
+      "passed": false,
+      "functional_passed": true,
+      "functional_problems": [],
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": false,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T192839-75158d9f",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 10,
+          "output_tokens": 3610,
+          "cache_read_input_tokens": 41555,
+          "cache_creation_input_tokens": 7626
+        },
+        "elapsed_s": 33.743,
+        "tool_time_s": 9.108,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 4,
+        "tool_call_count": 10,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 33.959,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 41.25,
+          "max": 45.0,
+          "detail": "参考图 12 个元件，对上 11 个。还缺 switch SW_NIDEC_CAS-120A1 ×1"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 9.17,
+          "max": 10.0,
+          "detail": "提交 12 个元件，其中 11 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 3.46,
+          "max": 45.0,
+          "detail": "参考图 13 个网络，对上 1 个"
+        }
+      ]
+    },
+    {
+      "id": "dual_lm317",
+      "title": "LM317 可调限流电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/DualLM317BenchSupply",
+      "raw_score": 11.38,
+      "score": 11.38,
+      "functional_score": 100.0,
+      "max": 100.0,
+      "raw_passed": false,
+      "passed": false,
+      "functional_passed": true,
+      "functional_problems": [],
+      "functional_items": [
+        {
+          "name": "子模块完整性",
+          "earned": 40.0,
+          "max": 40.0,
+          "detail": "完整"
+        },
+        {
+          "name": "拓扑与参数计算",
+          "earned": 35.0,
+          "max": 35.0,
+          "detail": "通过"
+        },
+        {
+          "name": "物理可运行与验证",
+          "earned": 25.0,
+          "max": 25.0,
+          "detail": "通过"
+        }
+      ],
+      "review_adjustment": "",
+      "final_passed": false,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T204030-8b5c69c2",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 14,
+          "output_tokens": 5406,
+          "cache_read_input_tokens": 70170,
+          "cache_creation_input_tokens": 18831
+        },
+        "elapsed_s": 50.996,
+        "tool_time_s": 11.235,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "pass",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 6,
+        "tool_call_count": 12,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 51.187,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 7.0,
+          "max": 45.0,
+          "detail": "参考图 45 个元件，对上 7 个。还缺 capacitor 0.001 ×1、capacitor 1e-06 ×4、capacitor 1e-07 ×2、connector CONN ×2、diode 1N4148 ×4、diode AMMETER_V ×1、diode VOLTMETER ×1、led LED ×1"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 4.38,
+          "max": 10.0,
+          "detail": "提交 16 个元件，其中 7 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 20 个网络，对上 0 个"
+        }
+      ]
+    },
+    {
+      "id": "open_psu",
+      "title": "0–30V 线性电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/openPSU",
+      "raw_score": 12.28,
+      "score": 12.28,
+      "functional_score": 100.0,
+      "max": 100.0,
+      "raw_passed": false,
+      "passed": false,
+      "functional_passed": true,
+      "functional_problems": [],
+      "functional_items": [
+        {
+          "name": "子模块完整性",
+          "earned": 40.0,
+          "max": 40.0,
+          "detail": "完整"
+        },
+        {
+          "name": "拓扑与参数计算",
+          "earned": 35.0,
+          "max": 35.0,
+          "detail": "通过"
+        },
+        {
+          "name": "物理可运行与验证",
+          "earned": 25.0,
+          "max": 25.0,
+          "detail": "通过"
+        }
+      ],
+      "review_adjustment": "",
+      "final_passed": false,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T204852-4aed90ce",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 28,
+          "output_tokens": 32154,
+          "cache_read_input_tokens": 476341,
+          "cache_creation_input_tokens": 42803
+        },
+        "elapsed_s": 328.774,
+        "tool_time_s": 73.682,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "pass",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 13,
+        "tool_call_count": 19,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 328.979,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 8.47,
+          "max": 45.0,
+          "detail": "参考图 85 个元件，对上 16 个。还缺 capacitor 1e-05 ×1、capacitor 1e-07 ×4、capacitor 1e-10 ×1、capacitor 3.3e-10 ×1、capacitor 4.7e-05 ×2、connector CONN ×16、diode 1N4148 ×2、diode S3G-13-F ×4"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 3.81,
+          "max": 10.0,
+          "detail": "提交 42 个元件，其中 16 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 32 个网络，对上 0 个"
+        }
+      ]
+    },
+    {
+      "id": "usb_c_pd",
+      "title": "USB-C 12V 电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/usb-c-power-adapter",
+      "raw_score": 17.9,
+      "score": 17.9,
+      "functional_score": 100.0,
+      "max": 100.0,
+      "raw_passed": false,
+      "passed": false,
+      "functional_passed": true,
+      "functional_problems": [],
+      "functional_items": [
+        {
+          "name": "子模块完整性",
+          "earned": 40.0,
+          "max": 40.0,
+          "detail": "完整"
+        },
+        {
+          "name": "拓扑与参数计算",
+          "earned": 35.0,
+          "max": 35.0,
+          "detail": "通过"
+        },
+        {
+          "name": "物理可运行与验证",
+          "earned": 25.0,
+          "max": 25.0,
+          "detail": "通过"
+        }
+      ],
+      "review_adjustment": "",
+      "final_passed": false,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T204420-ad72097a",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 20,
+          "output_tokens": 12373,
+          "cache_read_input_tokens": 270316,
+          "cache_creation_input_tokens": 44768
+        },
+        "elapsed_s": 132.201,
+        "tool_time_s": 39.556,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 9,
+        "tool_call_count": 22,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 132.369,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 10.32,
+          "max": 45.0,
+          "detail": "参考图 109 个元件，对上 25 个。还缺 capacitor 0.00015 ×2、capacitor 1.2e-09 ×2、capacitor 1e-05 ×4、capacitor 1e-06 ×1、capacitor 1e-07 ×5、capacitor 2.2e-05 ×8、capacitor 2.7e-10 ×1、capacitor 3.3e-08 ×1"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 7.58,
+          "max": 10.0,
+          "detail": "提交 33 个元件，其中 25 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 0.0,
+          "max": 45.0,
+          "detail": "参考图 58 个网络，对上 0 个"
+        }
+      ]
+    },
+    {
+      "id": "eurorack_vco",
+      "title": "Eurorack VCO",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/Eurorack-VCO-Module",
+      "raw_score": 90.77,
+      "score": 90.77,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {
+        "run_dir": "C:\\Users\\Paradox\\Desktop\\UIUC\\CS 498\\cs498_project_pcb\\runs\\20261208T193509-1d44ddb5",
+        "budget": {
+          "profile": "fixed",
+          "max_tokens": 16000,
+          "max_tool_rounds": 24,
+          "max_tool_calls": 80,
+          "max_token_continuations": 2,
+          "timeout_seconds": 180
+        },
+        "usage": {
+          "input_tokens": 18,
+          "output_tokens": 18931,
+          "cache_read_input_tokens": 185880,
+          "cache_creation_input_tokens": 31838
+        },
+        "elapsed_s": 150.575,
+        "tool_time_s": 27.444,
+        "exit_reason": "passed",
+        "simulation": {
+          "status": "not_run",
+          "reason": "",
+          "ngspice": true
+        },
+        "model_turn_count": 8,
+        "tool_call_count": 16,
+        "model": "claude-sonnet-5-5"
+      },
+      "error": null,
+      "elapsed_s": 150.777,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 4 个元件，对上 4 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 0.77,
+          "max": 10.0,
+          "detail": "提交 52 个元件，其中 4 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 0 个网络，对上 0 个"
+        }
+      ]
+    }
+  ]
+}

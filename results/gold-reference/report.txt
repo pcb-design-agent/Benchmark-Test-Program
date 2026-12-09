@@ -1,0 +1,17 @@
+voltage_divider      easy     ref    100.0/100  PASS
+low_pass_filter      easy     ref    100.0/100  PASS
+simple_led           easy     ref    100.0/100  PASS
+buzzer_alarm         easy     ref    100.0/100  PASS
+led_blink_555        medium   ref    100.0/100  PASS
+bridge_rectifier     medium   ref    100.0/100  PASS
+voltage_regulator    medium   ref    100.0/100  PASS
+led_array            medium   ref    100.0/100  PASS
+metronome            medium   ref    100.0/100  PASS
+motor_speed          medium   ref    100.0/100  PASS
+dual_lm317           hard     ref    100.0/100  PASS
+open_psu             hard     ref    100.0/100  PASS
+usb_c_pd             hard     ref    100.0/100  PASS
+eurorack_vco         hard     ref    100.0/100  PASS
+
+Reference Mean 100.00/100    Reference Passed 14/14    Pass Threshold 70
+easy 100.0  medium 100.0  hard 100.0

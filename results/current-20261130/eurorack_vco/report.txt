@@ -1,5 +1,0 @@
-eurorack_vco         hard     功能      0.0/100  未过
-  agent 退出码 1: The model API returned 400: {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011ChaWRzyGqNtoz49PkrMfN"}
-
-平均 0.0    通过 0/1    及格线 70
-hard 0.0

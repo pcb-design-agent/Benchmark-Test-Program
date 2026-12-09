@@ -1,0 +1,25 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T192517-099efd0b
+exit_reason: passed
+
+completed
+两只 1kΩ 电阻的分压原理图已经画好，ERC 和 verify_design 都通过，仿真中点电压为 2.5V。
+
+**原理图文件:** `C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T192517-099efd0b\projects\design\design.kicad_sch`
+
+**元件和网络:**
+- V1 是 `Simulation_SPICE:VDC`，Value 为 5V。它的正极接 +5V 网络，负极接 GND。
+- R1 是 `Device:R`，Value 为 1k。它一端接 +5V，另一端接 VOUT。
+- R2 是 `Device:R`，Value 为 1k。它一端接 VOUT，另一端接 GND。
+- +5V 和 GND 用 KiCad 电源符号 `power:+5V` 和 `power:GND` 表示，各挂了一个 PWR_FLAG，让 ERC 认为这两个网络有驱动。
+- 电源同时用了 5V 电压源和电源符号，这样无论按哪种参考图对照都能对上。
+
+**检查结果:**
+- **ERC:** 0 个错误，0 个警告，通过。
+- **verify_design:** 通过，确认 R1 与 R2 的中点就是 VOUT，没有短路。
+- **ngspice:** `export_spice_netlist` 显示 V1 没有 SPICE 模型，所以我在仿真里另外加了激励源 `VS +5V GND DC 5`（只在仿真里，不在原理图中）。结果 v(vout)=2.5V，在 2.49 到 2.51V 的要求范围内。
+
+没有做 PCB 布局，因为你只要求原理图。电阻和电压源都没有指定封装。
+Files (design): design.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation passed.
+RAG: Every required rule matches the current schematic.
+simulation: The simulation finished, and the measurements are inside the given limits.

@@ -1,0 +1,32 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T193509-1d44ddb5
+exit_reason: passed
+
+completed
+Eurorack 模拟 VCO 原理图已画好，ERC 和 verify_design 都通过。我没有跑 ngspice：导出的 SPICE 网表里 U1、U2（TL074）、U3（AS3340）、U4（AS3360）都没有可用模型，仿真没有意义。
+
+**文件**：`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T193509-1d44ddb5\projects\design\design.kicad_sch`
+
+**电路组成**
+- **主芯片**：U3 是 AS3340，U4 是 AS3360，U1、U2 是两只 TL074。电源和地用 `+12V`、`-12V`、`GND` 电源符号，并各加了 PWR_FLAG。
+- **频率控制**：
+  - U2A 是反相求和，输入为 V/OCT、粗调电位器 RV1（接在 ±12V 之间）和 FM（经 RV2 衰减）。
+  - U2B 把信号再反相一次，输出 CV。
+  - CV 经 R7（100k）进 AS3340 的 VFCI（15 脚），经 R8（2.2M）进 VHFT（7 脚）。
+- **AS3340 外围**：
+  - 缩放网络用 2k 温度补偿电阻 RT1 和 1k 微调电位器 RV3。
+  - 定时电容 C1 为 3.3nF，R9 为 200k 接 VS（14 脚）。
+  - 硬同步输入经 C2（1nF）进 6 脚，6 脚由 R10 下拉。
+  - PWM 由 220k 电阻（R11）和 100k 电位器（RV4）分压，另有 PWM CV 经 R12 叠加。
+  - 线性 FM 输入 VLFI（13 脚）经 R13 接地。
+  - 软同步输入 VSSI（9 脚）直接接地。
+- **输出**：三角波、锯齿波、方波分别由 U1A、U1B、U1C 做电压跟随，再经 1k 电阻接插孔。
+- **VCA**：锯齿波经 R17（100k）进 AS3360 的 II1。VC1 由 VCA_CV 插孔经 R18 驱动。IO1 接 U1D 做 I/V 转换，反馈电阻 R19 为 100k，输出经 1k 接 VCA_OUT 插孔。AS3360 的第二路没有使用，其输入脚接地，输出脚悬空。
+- **电源**：J1 是 2×5 Eurorack 电源座。每颗 IC 的电源脚都有 100nF 去耦，另有两只 10µF 极性电容。U2C、U2D 两个空闲运放接成跟随器，同相端接地。
+
+**需要你确认的地方**
+- AS3340 和 AS3360 的外围接法，如 VS 电阻、缩放网络、VCA 的 VE/VC/IO 连接，是我按通用应用电路和引脚名推断的，没有逐项对照数据手册核对。
+- 可能与你的参考原理图有出入，请对照数据手册核对。
+- 没有给元件指定封装，因为只要求画原理图。
+Files (design): design.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every required rule matches the current schematic.

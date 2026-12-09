@@ -1,0 +1,28 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T192652-3dda5f69
+exit_reason: passed
+
+completed
+桥式整流原理图已画好，ERC 和 verify_design 都通过。按你的要求，只做了原理图，没有做 PCB。
+
+原理图文件：`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T192652-3dda5f69\projects\bridge_rectifier\bridge_rectifier.kicad_sch`
+
+**元件和连接**
+- **交流源**：V1、V2 都是 12V，用 `Simulation_SPICE:VDC` 表示。V1 的正端接交流角 AC1，V2 的正端接交流角 AC2，两个源的负端都接 GND 符号。
+- **整流桥**：D1 到 D4 都是 1N4007。
+  - D1 和 D2 的阴极并在一起，作为直流正（DC_POS）；阳极分别接 AC1 和 AC2。
+  - D3 和 D4 的阳极并在一起，作为直流负（DC_NEG）；阴极分别接 AC1 和 AC2。
+- **负载和滤波**：C1 是 4000µF 极性电容，正极接 DC_POS，负极接 DC_NEG。R1 是 1k，也跨在 DC_POS 和 DC_NEG 之间。
+- **GND**：用 `power:GND` 符号，并加了 PWR_FLAG。DC_NEG 是单独的网络，没有接到交流源的 GND，避免把下管短路。
+
+**检查结果**
+- **ERC**：0 个错误，0 个警告。
+- **verify_design**：全部通过。
+- **ngspice**：V1 接 +12V、V2 接 −12V，仿真收敛，直流输出约 22.43V，在预期的 20 到 24V 范围内。
+
+**需要你确认的两点**
+- **电容符号**：你没说电容类型，我用了极性电容 `Device:C_Polarized`。如果参考图用的是无极性的 `Device:C`，需要改。
+- **电压源符号**：KiCad 的 VDC 符号没有 SPICE 模型，所以仿真时我外加了激励，没有改原理图。
+Files (bridge_rectifier): bridge_rectifier.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation passed.
+RAG: Every required rule matches the current schematic.
+simulation: The simulation finished, and the measurements are inside the given limits.

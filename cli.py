@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -26,7 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--agent", required=True, help='agent 命令，例如 "python -m agent_bench.agents.gold"')
     run.add_argument("--task", action="append", dest="tasks", help="只跑这些任务 id，可重复")
     run.add_argument("--level", choices=["easy", "medium", "hard"])
-    run.add_argument("--timeout", type=float, help="单题秒数，默认用题目自己的上限")
+    run.add_argument("--timeout", type=float, help="单题秒数。不传则不限时")
+    run.add_argument("--budget", choices=["fixed", "extended"], default="fixed",
+                     help="fixed 是正式对比用的预算；extended 把 Hard 的时限、轮数和工具次数加倍，只作诊断")
     run.add_argument("--out", type=Path, help="结果目录，默认 agent_bench/results/<时间>")
     run.add_argument("--verbose", action="store_true")
 
@@ -82,11 +86,11 @@ def _run(args) -> int:
         print(str(exc), file=sys.stderr)
         return 2
     out = args.out or Path(__file__).resolve().parent / "results" / datetime.now().strftime("%Y%m%dT%H%M%S")
-    results = run_agent(args.agent, tasks, out / "work", args.timeout)
-    _write(out, args.agent, results)
+    results = run_agent(args.agent, tasks, out / "work", args.timeout, args.budget)
+    _write(out, args.agent, results, args.budget)
     print(format_report(results, args.verbose))
     print(f"\n结果目录: {out}")
-    return 0 if all(result.passed for result in results) else 1
+    return 0 if all(result.final_passed for result in results) else 1
 
 
 def _grade(args) -> int:
@@ -110,7 +114,7 @@ def _grade(args) -> int:
         print(str(exc), file=sys.stderr)
         return 2
     print(format_report(results, args.verbose))
-    return 0 if all(result.passed for result in results) else 1
+    return 0 if all(result.final_passed for result in results) else 1
 
 
 def _selftest(run_subprocess: bool) -> int:
@@ -180,11 +184,60 @@ def _stub_file() -> Path:
     return path
 
 
-def _write(out: Path, agent: str, results) -> None:
+def _write(out: Path, agent: str, results, budget: str = "fixed") -> None:
     out.mkdir(parents=True, exist_ok=True)
-    report = {"agent": agent, "summary": summarize(results), "tasks": [result.to_dict() for result in results]}
+    summary = summarize(results)
+    selftest = []
+    for task in all_tasks():
+        if not task.reference.is_file():
+            continue
+        checked = score_schematic(task, task.reference)
+        problems = checked.functional_problems
+        selftest.append({
+            "id": task.id,
+            "raw_score": round(checked.earned, 2),
+            "raw_passed": checked.passed,
+            "functional_passed": None if problems is None else not problems,
+            "error": checked.error,
+        })
+    report = {
+        "agent": agent,
+        "budget": budget,
+        "summary": summary,
+        "raw_passed": summary["raw_passed"],
+        "review_adjustments": summary["adjusted"],
+        "final_passed": summary["final_passed"],
+        "tool_versions": _tool_versions(),
+        "selftest": selftest,
+        "tasks": [result.to_dict() for result in results],
+    }
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "report.txt").write_text(format_report(results, verbose=True), encoding="utf-8")
+
+
+def _tool_versions() -> dict:
+    versions = {}
+    for name in ("kicad-cli", "ngspice"):
+        path = shutil.which(name)
+        versions[name] = {"path": path or "", "version": _program_version(path) if path else ""}
+    return versions
+
+
+def _program_version(path: str) -> str:
+    try:
+        completed = subprocess.run(
+            [path, "--version"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    text = (completed.stdout or completed.stderr or "").strip()
+    return text.splitlines()[0] if text else ""
 
 
 def _utf8() -> None:

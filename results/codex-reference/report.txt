@@ -1,0 +1,36 @@
+voltage_divider      easy     ref     55.0/100  FAIL
+  - 元件覆盖: 30.0/45  参考图 3 个元件，对上 2 个。还缺 source 5 ×1
+  - 网络一致: 15.0/45  参考图 3 个网络，对上 1 个
+low_pass_filter      easy     ref    100.0/100  PASS
+simple_led           easy     ref    100.0/100  PASS
+buzzer_alarm         easy     ref     64.0/100  FAIL
+  - 网络一致: 9.0/45  参考图 5 个网络，对上 1 个
+led_blink_555        medium   ref     87.1/100  PASS
+bridge_rectifier     medium   ref     34.4/100  FAIL
+  - 元件覆盖: 28.1/45  参考图 8 个元件，对上 5 个。还缺 capacitor 0.004 ×1、source 12 ×2
+  - 没有多余元件: 6.2/10  提交 8 个元件，其中 5 个能在参考图里找到
+  - 网络一致: 0.0/45  参考图 5 个网络，对上 0 个
+voltage_regulator    medium   ref     70.0/100  PASS
+led_array            medium   ref     55.0/100  FAIL
+  - 网络一致: 0.0/45  参考图 8 个网络，对上 0 个
+metronome            medium   ref     80.0/100  PASS
+motor_speed          medium   ref     50.4/100  FAIL
+  - 元件覆盖: 41.2/45  参考图 12 个元件，对上 11 个。还缺 switch SW_NIDEC_CAS-120A1 ×1
+  - 没有多余元件: 9.2/10  提交 12 个元件，其中 11 个能在参考图里找到
+  - 网络一致: 0.0/45  参考图 13 个网络，对上 0 个
+dual_lm317           hard     ref      7.3/100  FAIL
+  - 元件覆盖: 4.0/45  参考图 45 个元件，对上 4 个。还缺 capacitor 0.001 ×1、capacitor 1e-05 ×2、capacitor 1e-06 ×4、capacitor 1e-07 ×3、connector CONN ×2、diode 1N4148 ×4、diode AMMETER_V ×1、diode VOLTMETER ×1
+  - 没有多余元件: 3.3/10  提交 12 个元件，其中 4 个能在参考图里找到
+  - 网络一致: 0.0/45  参考图 20 个网络，对上 0 个
+open_psu             hard     ref     15.5/100  FAIL
+  - 元件覆盖: 11.6/45  参考图 85 个元件，对上 22 个。还缺 capacitor 1e-05 ×1、capacitor 1e-07 ×3、capacitor 1e-10 ×2、capacitor 3.3e-10 ×1、connector CONN ×16、diode 1N4148 ×4、diode S3G-13-F ×4、diode SS1200-LTP ×1
+  - 没有多余元件: 3.9/10  提交 57 个元件，其中 22 个能在参考图里找到
+  - 网络一致: 0.0/45  参考图 32 个网络，对上 0 个
+usb_c_pd             hard     ref     18.1/100  FAIL
+  - 元件覆盖: 10.3/45  参考图 109 个元件，对上 25 个。还缺 capacitor 0.00015 ×2、capacitor 1.2e-09 ×2、capacitor 1e-05 ×8、capacitor 1e-06 ×1、capacitor 1e-07 ×5、capacitor 2.2e-05 ×8、capacitor 2.7e-10 ×1、capacitor 3.3e-08 ×1
+  - 没有多余元件: 7.8/10  提交 32 个元件，其中 25 个能在参考图里找到
+  - 网络一致: 0.0/45  参考图 58 个网络，对上 0 个
+eurorack_vco         hard     ref     90.8/100  PASS
+
+Reference Mean 59.12/100    Reference Passed 6/14    Pass Threshold 70
+easy 79.8  medium 62.8  hard 32.9

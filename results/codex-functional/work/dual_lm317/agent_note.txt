@@ -1,0 +1,6 @@
+codex: C:\Program Files\WindowsApps\OpenAI.Codex_26.1201.5006.0_x64__2p2nqsd0c76g0\app\resources\codex.exe
+model: gpt-6.2-sol
+sandbox: C:\Users\Paradox\AppData\Local\Temp\agent_bench_codex_y68s0phh
+exit: 0
+schematic: C:\Users\Paradox\AppData\Local\Temp\agent_bench_codex_y68s0phh\design.kicad_sch
+log: agent_bench\results\codex-baseline\work\dual_lm317\codex.log

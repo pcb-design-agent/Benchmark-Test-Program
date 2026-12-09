@@ -1,0 +1,38 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T204852-4aed90ce
+exit_reason: passed
+
+completed
+0–30V / 0–3A 线性实验电源的原理图已画好并保存。ERC 为 0 错误 0 警告,verify_design 通过。仿真只在“假设基准为 4.096V”的条件下验证了电压环,电流限制环没有仿真。
+
+**文件**:`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T204852-4aed90ce\projects\lab_supply_30V_3A\lab_supply_30V_3A.kicad_sch`
+
+**电路结构**
+- **输入与整流**:J1 接变压器(值写 28VAC),经 F1 保险丝(5A)进入 D1–D4(1N5408)四管桥,C1 为 10000u。桥的负端接 GND。
+- **辅助电源**:DZ1(15V 稳压管)加 R1 给 +15V,DZ2(5.1V)给 −5V。−5V 由 C7、D7、D8、R2、C4 组成的电荷泵产生,这样运放输出才能降到 0V 以下,把输出关断到 0V。
+- **基准与电位器**:U3 为 MAX874,由 +15V 供电,输出 VREF。J3 是电压电位器接口(10k,引脚为 VREF、滑动端、GND)。J4 是电流电位器接口(1k),上端经 R8(32.4k)接 VREF。
+- **电压环**:U1(TL081)同相端接电压电位器滑动端。反馈为 R6 20k 对 R7 10k,增益 ×3,C8 为补偿电容。
+- **功率级**:U1 经 R3 驱动 Q1(NPN,TIP3055),Q1 的集电极经 R4 去拉 Q2(PNP,TIP2955)的基极。Q2 为串联调整管,R5 为其基极偏置。C10 470u 为输出电容,R11 为泄放电阻,D6 为输出反接保护。
+- **电流环**:R12(0.1Ω)串在输出负端与 GND 之间采样。U2(TL081)把采样电压与电流电位器设定值比较,超限时经 D5 把 Q1 基极拉低。
+- **指示灯**:LED1 通过 R10 接 +15V,U2 输出拉低(进入限流)时点亮。
+- **电源符号与标志**:GND、+15V、−5V 都用 KiCad 电源符号,并各配了一个 PWR_FLAG。
+- **输出口**:J2 为输出端子。
+
+**检查结果**
+- 我第一次写入时把 D3、D4 接反了,随后用 extend 修正。
+- 电压环仿真:在 VIN 固定 34V、−5V 固定、设定电压为 3.33V 时,输出稳定在 9.99V。
+- 仿真条件和局限:
+  - 工具内置的 MAX874 模型是 4.096V 的简化模型,所以设定值取 3.33V,对应 10V。
+  - 纯 `.op` 会收敛到一个非正常的“输出锁在 VIN”状态,我改用 `.tran` 才得到正常结果。
+  - 变压器和电位器接口没有 SPICE 模型,仿真时用直流或脉冲电压源代替。
+  - 电荷泵没有在交流输入下仿真,−5V 是用理想电压源代替的。
+  - 电流限制环、满载 3A 和纹波都没有仿真。
+
+**需要你确认的地方**
+1. 我设计时按 MAX874 输出 10V(电压环增益 ×3,对应 30V)。这是我凭记忆写的,没有从库里的数据手册核对。如果你的参考图用的是别的输出电压,需要改 R6/R7 和 R8。
+2. 电位器只画了接口 J3、J4,没有把电位器本体画进去,对应你说的“板上要能接到电位器”。
+3. 采样电阻在负端,所以输出负端相对 GND 在 3A 时会抬高约 0.3V。
+4. 没有放封装,也没有做 PCB,因为你只要求原理图。
+Files (lab_supply_30V_3A): lab_supply_30V_3A.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation passed.
+RAG: Every required rule matches the current schematic.
+simulation: The simulation finished, and the measurements are inside the given limits.

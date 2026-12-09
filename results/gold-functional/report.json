@@ -1,0 +1,714 @@
+{
+  "subject": "gold",
+  "mode": "functional",
+  "agent": "gold-reference-schematics",
+  "summary": {
+    "count": 14,
+    "raw_passed": 14,
+    "passed": 14,
+    "final_passed": 14,
+    "adjusted": 0,
+    "mean": 100.0,
+    "effective_mean": 100.0,
+    "by_level": {
+      "easy": 100.0,
+      "medium": 100.0,
+      "hard": 100.0
+    },
+    "pass_at": 70.0
+  },
+  "raw_passed": 14,
+  "review_adjustments": [],
+  "final_passed": 14,
+  "tool_versions": {
+    "kicad-cli": {
+      "path": "",
+      "version": ""
+    },
+    "ngspice": {
+      "path": "",
+      "version": ""
+    }
+  },
+  "tasks": [
+    {
+      "id": "voltage_divider",
+      "title": "电阻分压",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Divider",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": true,
+      "functional_problems": [],
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个元件，对上 3 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 3 个元件，其中 3 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个网络，对上 3 个"
+        }
+      ]
+    },
+    {
+      "id": "low_pass_filter",
+      "title": "RC 低通",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Low Pass Filter",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个元件，对上 3 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 3 个元件，其中 3 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 3 个网络，对上 3 个"
+        }
+      ]
+    },
+    {
+      "id": "simple_led",
+      "title": "按键点亮 LED",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Simple LED Circuit",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 4 个元件，对上 4 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 4 个元件，其中 4 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 4 个网络，对上 4 个"
+        }
+      ]
+    },
+    {
+      "id": "buzzer_alarm",
+      "title": "三极管蜂鸣器",
+      "level": "easy",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Buzzer Alarm",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 5 个元件，对上 5 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 5 个元件，其中 5 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 5 个网络，对上 5 个"
+        }
+      ]
+    },
+    {
+      "id": "led_blink_555",
+      "title": "555 闪灯",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/LED Blink Using IC555",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个元件，对上 8 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 8 个元件，其中 8 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 7 个网络，对上 7 个"
+        }
+      ]
+    },
+    {
+      "id": "bridge_rectifier",
+      "title": "桥式整流",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Bridge Rectifier",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个元件，对上 8 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 8 个元件，其中 8 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 5 个网络，对上 5 个"
+        }
+      ]
+    },
+    {
+      "id": "voltage_regulator",
+      "title": "5V 线性电源",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Regulator",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 11 个元件，对上 11 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 11 个元件，其中 11 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 6 个网络，对上 6 个"
+        }
+      ]
+    },
+    {
+      "id": "led_array",
+      "title": "三路 LED 驱动",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/LED Circuit",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": false,
+      "functional_problems": [
+        "D5 pin 1 (K) and D2 pin 1 (K) are both on n6",
+        "D5 pin 1 (K) and D3 pin 1 (K) are both on n6",
+        "D5 pin 1 (K) and D1 pin 1 (K) are both on n6",
+        "D4 pin 1 (K) and D2 pin 1 (K) are both on n6",
+        "D4 pin 1 (K) and D3 pin 1 (K) are both on n6",
+        "D4 pin 1 (K) and D1 pin 1 (K) are both on n6",
+        "D6 pin 1 (K) and D2 pin 1 (K) are both on n6",
+        "D6 pin 1 (K) and D3 pin 1 (K) are both on n6",
+        "D6 pin 1 (K) and D1 pin 1 (K) are both on n6",
+        "D8 pin 1 (K) is on n2 together with R4 pin 2, so LED string 1 bypasses R4",
+        "D9 pin 1 (K) is on n2 together with R4 pin 2, so LED string 2 bypasses R4",
+        "D7 pin 1 (K) is on n2 together with R4 pin 2, so LED string 3 bypasses R4",
+        "D5 pin 2 (A) is on n3 together with R2 pin 2, so LED string 4 bypasses R2",
+        "D4 pin 2 (A) is on n3 together with R2 pin 2, so LED string 5 bypasses R2",
+        "D6 pin 2 (A) is on n3 together with R2 pin 2, so LED string 6 bypasses R2",
+        "D2 pin 2 (A) is on n7 together with R1 pin 2, so LED string 7 bypasses R1",
+        "D3 pin 2 (A) is on n7 together with R1 pin 2, so LED string 8 bypasses R1",
+        "D1 pin 2 (A) is on n7 together with R1 pin 2, so LED string 9 bypasses R1",
+        "Q3 pin 1 (C) should meet the cathode at the end of LED string 1 (D8 pin 1 (K)); it is on n1",
+        "Q1 pin 1 (C) should meet the cathode at the end of LED string 2 (D9 pin 1 (K)); it is on n7",
+        "Q2 pin 1 (C) should meet the cathode at the end of LED string 3 (D7 pin 1 (K)); it is on n3",
+        "Q3 pin 3 (E) should be on ground; it is on n6",
+        "Q1 pin 3 (E) should be on ground; it is on n6",
+        "Q2 pin 3 (E) should be on ground; it is on n6"
+      ],
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 22 个元件，对上 22 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 22 个元件，其中 22 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 8 个网络，对上 8 个"
+        }
+      ]
+    },
+    {
+      "id": "metronome",
+      "title": "555 节拍器",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/METRONOME",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 9 个元件，对上 9 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 9 个元件，其中 9 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 9 个网络，对上 9 个"
+        }
+      ]
+    },
+    {
+      "id": "motor_speed",
+      "title": "PWM 电机调速",
+      "level": "medium",
+      "tier": "功能",
+      "source": "benchmark/PCB-Design-Internship-Circuit-Portfolio/Motor Speed Controller",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": false,
+      "functional_problems": [
+        "555 OUT does not drive L293 enable pin (EN1,2/EN3,4).",
+        "The two 1N4001 diodes are not connected across the motor terminals."
+      ],
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 12 个元件，对上 12 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 12 个元件，其中 12 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 13 个网络，对上 13 个"
+        }
+      ]
+    },
+    {
+      "id": "dual_lm317",
+      "title": "LM317 可调限流电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/DualLM317BenchSupply",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": 66.0,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": false,
+      "functional_problems": [
+        "No LM317 has a voltage-setting resistor (VO-ADJ) paired with a potentiometer from ADJ to GND.",
+        "No second LM317 has multi-range current-limit resistors plus a bypass switch across VO and ADJ."
+      ],
+      "functional_items": [
+        {
+          "name": "子模块完整性",
+          "earned": 29.0,
+          "max": 40.0,
+          "detail": "缺调压设定电阻与电位器回路；多档限流电阻不足(1)"
+        },
+        {
+          "name": "拓扑与参数计算",
+          "earned": 20.0,
+          "max": 35.0,
+          "detail": "限流阻值/旁路开关不完整"
+        },
+        {
+          "name": "物理可运行与验证",
+          "earned": 17.0,
+          "max": 25.0,
+          "detail": "离线评分(无仿真记录)"
+        }
+      ],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 45 个元件，对上 45 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 45 个元件，其中 45 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 20 个网络，对上 20 个"
+        }
+      ]
+    },
+    {
+      "id": "open_psu",
+      "title": "0–30V 线性电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/openPSU",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": 67.0,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": false,
+      "functional_problems": [
+        "Missing MAX874 voltage reference.",
+        "Missing TL081 op-amp."
+      ],
+      "functional_items": [
+        {
+          "name": "子模块完整性",
+          "earned": 28.0,
+          "max": 40.0,
+          "detail": "缺 MAX874 基准源；缺 TL081 运放"
+        },
+        {
+          "name": "拓扑与参数计算",
+          "earned": 22.0,
+          "max": 35.0,
+          "detail": "MAX874 引脚连接不完整"
+        },
+        {
+          "name": "物理可运行与验证",
+          "earned": 17.0,
+          "max": 25.0,
+          "detail": "离线评分(无仿真记录)"
+        }
+      ],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 85 个元件，对上 85 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 85 个元件，其中 85 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 32 个网络，对上 32 个"
+        }
+      ]
+    },
+    {
+      "id": "usb_c_pd",
+      "title": "USB-C 12V 电源",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/usb-c-power-adapter",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": 92.0,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": true,
+      "functional_problems": [],
+      "functional_items": [
+        {
+          "name": "子模块完整性",
+          "earned": 40.0,
+          "max": 40.0,
+          "detail": "完整"
+        },
+        {
+          "name": "拓扑与参数计算",
+          "earned": 27.0,
+          "max": 35.0,
+          "detail": "通过"
+        },
+        {
+          "name": "物理可运行与验证",
+          "earned": 25.0,
+          "max": 25.0,
+          "detail": "通过"
+        }
+      ],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 109 个元件，对上 109 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 109 个元件，其中 109 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 58 个网络，对上 58 个"
+        }
+      ]
+    },
+    {
+      "id": "eurorack_vco",
+      "title": "Eurorack VCO",
+      "level": "hard",
+      "tier": "功能",
+      "source": "benchmark/Eurorack-VCO-Module",
+      "raw_score": 100.0,
+      "score": 100.0,
+      "functional_score": null,
+      "max": 100.0,
+      "raw_passed": true,
+      "passed": true,
+      "functional_passed": null,
+      "functional_problems": null,
+      "functional_items": [],
+      "review_adjustment": "",
+      "final_passed": true,
+      "exit_reason": "passed",
+      "run_record": {},
+      "error": null,
+      "elapsed_s": 0.0,
+      "items": [
+        {
+          "name": "元件覆盖",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 4 个元件，对上 4 个"
+        },
+        {
+          "name": "没有多余元件",
+          "earned": 10.0,
+          "max": 10.0,
+          "detail": "提交 4 个元件，其中 4 个能在参考图里找到"
+        },
+        {
+          "name": "网络一致",
+          "earned": 45.0,
+          "max": 45.0,
+          "detail": "参考图 0 个网络，对上 0 个"
+        }
+      ]
+    }
+  ]
+}

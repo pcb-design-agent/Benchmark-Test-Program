@@ -30,6 +30,14 @@ python -m agent_bench grade --file voltage_divider=design.kicad_sch
 
 `agents/gold.py` 交 benchmark 里的参考原理图，`agents/stub.py` 交一只 10kΩ 电阻。两者用来检查评测本身。
 
+`agents/codex.py` 调用本机已登录的 Codex，在一个空的临时目录里写原理图。命令要在 `CS 498` 目录执行，不要在 `agent_bench` 目录里执行。Codex 一轮通常超过题目自带的 120–180 秒，所以要另外给超时：
+
+```text
+python -m agent_bench run --agent "python -m agent_bench.agents.codex" --task voltage_divider --timeout 900 --out agent_bench/results/codex-baseline
+```
+
+模型默认用 Codex 账号里的当前模型。要固定模型时，先设置环境变量 `AGENT_BENCH_CODEX_MODEL`。
+
 ## Agent 协议
 
 评测程序执行：

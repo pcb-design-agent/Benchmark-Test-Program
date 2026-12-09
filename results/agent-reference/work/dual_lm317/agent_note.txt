@@ -1,0 +1,34 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T204030-8b5c69c2
+exit_reason: passed
+
+completed
+双 LM317 台面电源原理图已画好并保存，ERC 和 verify_design 都通过。你要求的 --out 路径我这边没有拿到，请由 harness 复制该文件。
+
+文件在：`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T204030-8b5c69c2\projects\lm317_bench_supply\lm317_bench_supply.kicad_sch`
+
+**电路结构**
+- **输入和地**：J1 是直流输入端子，1 脚接 VIN，2 脚接 GND。GND 用 `power:GND` 符号，VIN、GND 和中间节点 VMID 上各加了 PWR_FLAG。
+- **限流级 U2（LM317）**：输入脚接 VIN，输出脚接 ILIM_OUT 节点，调整脚接 VMID。
+  - 一只 SP3T 档位开关 SW1，公共端接 ILIM_OUT，三档各经一个限流电阻接到 VMID。三档分别是 R3 = 1.2 Ω（约 1 A）、R4 = 2.4 Ω（约 0.5 A）、R5 = 12 Ω（约 0.1 A），按 I = 1.25 / R。
+  - SW2 是 SPST 旁路开关，跨在 U2 的输出脚和调整脚（ILIM_OUT 与 VMID）之间，闭合即旁路限流。
+- **调压级 U1（LM317）**：输入脚接 VMID，输出脚接 VOUT。
+  - 设定电阻 R1 = 240 Ω，接在 VOUT 和调整脚之间。
+  - 电位器 RV1 = 5k，从调整脚接到 GND，滑臂与一端并联作可变电阻。
+  - 输出端子 J2，1 脚接 VOUT，2 脚接 GND。
+- **其他元件**：我另外加了 C1 = 0.1 µF（输入）、C2 = 10 µF（输出）、C3 = 10 µF（调整脚）。还有两只 1N4007：D1 接在输出和输入之间，D2 接在调整脚和输出之间，用于保护。
+
+**检查结果**
+- ERC：0 错误，0 警告。
+- verify_design：全部通过，没有 advisory。
+- 仿真：VIN 设为 24 V 时 VOUT ≈ 14.16 V，在预期的 12–16 V 范围内，通过。
+  - 仿真里 SW1 没有 SPICE 模型，限流支路等于断开，只有 SW2 的旁路在起作用，所以这次只验证了调压级。
+  - 电位器的仿真模型是简化的，14.16 V 不代表实际可调范围。
+
+**未完成**
+- 没有做 PCB 布局和布线，因为你只要求原理图。
+- SW1 是 SP3T 符号，我没有核对它的公共端是不是 4 脚，需要你确认。
+- 连接器、电阻、电容、二极管和开关都没有指定封装。
+Files (lm317_bench_supply): lm317_bench_supply.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation passed.
+RAG: Every required rule matches the current schematic.
+simulation: The simulation finished, and the measurements are inside the given limits.

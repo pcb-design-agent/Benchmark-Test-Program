@@ -155,9 +155,20 @@ def canon_pin(kind: str, pin: str) -> str:
 
 
 def parse_ohms(text: str) -> float | None:
-    """从元件值里读电阻。1k、1kΩ、100、2.5、1Meg 都可以。"""
+    """从元件值里读电阻。1k、1kΩ、100、2.5、1Meg、R_4K7_0603 都可以。"""
     cleaned = text.replace("Ω", "").replace("ω", "").replace("Ω", "")
-    match = re.search(
+    # Euro-notation such as 4K7, 1R2, 10M0, or BOM tokens like R_4K7_0603
+    euro = re.search(r"(?:^|[\s_/-])(\d+)([rRkKmM])(\d+)(?:$|[\s_/-])", cleaned)
+    if euro:
+        number = float(f"{euro.group(1)}.{euro.group(3)}")
+        unit = euro.group(2)
+        if unit == "M":
+            return number * 1_000_000
+        if unit in {"k", "K"}:
+            return number * 1000
+        return number
+    bom = re.search(r"(?:^|[\s_/-])(\d+(?:\.\d+)?)\s*(meg|kohm|kOhm|k|K|ohm|Ohm|R|r|M)?(?:$|[\s_/-])", cleaned)
+    match = bom or re.search(
         r"(\d+(?:\.\d+)?)\s*(meg|kohm|kOhm|k|K|ohm|Ohm|R|r|M)?",
         cleaned,
     )
@@ -177,12 +188,20 @@ def parse_ohms(text: str) -> float | None:
 
 def parse_farads(text: str) -> float | None:
     cleaned = text.replace("µ", "u").replace("μ", "u")
-    match = re.search(r"(\d+(?:\.\d+)?)\s*(pf|nf|uf|mf|f|p|n|u)\b", cleaned, re.I)
+    scale = {"p": 1e-12, "pf": 1e-12, "n": 1e-9, "nf": 1e-9, "u": 1e-6, "uf": 1e-6, "m": 1e-3, "mf": 1e-3, "f": 1.0}
+    # Euro / BOM tokens such as C_1N2_50V_0402, 4U7, 2P2
+    euro = re.search(r"(?:^|[\s_/-])(\d+)([pnuPNU])(\d+)(?:$|[\s_/-])", cleaned)
+    if euro:
+        number = float(f"{euro.group(1)}.{euro.group(3)}")
+        return number * scale[euro.group(2).lower()]
+    # BOM / standard tokens such as C_22U_25V_0805, C_100N_50V_X8L_0402, 1.5nF, 4000uF
+    match = re.search(r"(?:^|[\s_/-])(\d+(?:\.\d+)?)\s*(pf|nf|uf|mf|f|p|n|u)(?:$|[\s_/-])", cleaned, re.I)
+    if match is None:
+        match = re.search(r"(\d+(?:\.\d+)?)\s*(pf|nf|uf|mf|f|p|n|u)\b", cleaned, re.I)
     if match is None:
         return None
     number = float(match.group(1))
     suffix = match.group(2).lower()
-    scale = {"p": 1e-12, "pf": 1e-12, "n": 1e-9, "nf": 1e-9, "u": 1e-6, "uf": 1e-6, "m": 1e-3, "mf": 1e-3, "f": 1.0}
     return number * scale[suffix]
 
 

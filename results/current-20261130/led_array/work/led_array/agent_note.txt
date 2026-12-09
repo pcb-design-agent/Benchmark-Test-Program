@@ -1,3 +1,0 @@
-run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261130T234714-60c69040
-
-stopped: Reached the model round limit of 24; the run record was saved.

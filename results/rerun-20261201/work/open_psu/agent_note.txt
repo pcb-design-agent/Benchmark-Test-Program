@@ -1,3 +1,0 @@
-run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261201T045933-11146b4a
-
-stopped: The model hit the token limit, so this round's possibly incomplete tool calls were not run.

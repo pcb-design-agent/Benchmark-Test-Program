@@ -1,0 +1,34 @@
+run_dir: C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T204420-ad72097a
+exit_reason: passed
+
+completed
+我已画好 USB-C 供电转 5V/3.3V 的单页原理图，ERC 和 verify_design 都通过了。库里没有 SIC477 的符号，所以 U2 用了同系列的 SIC437A，Value 写 SIC477。
+
+文件在：`C:\Users\Paradox\Desktop\UIUC\CS 498\cs498_project_pcb\runs\20261208T204420-ad72097a\projects\design\design.kicad_sch`
+
+**电路结构**
+- **USB-C 输入**：J1 是只带供电的 6 脚 USB-C 座。VBUS 经 D1（TVS）和 C3、C4 滤波后接入。
+- **PD 控制器**：U1 STUSB4500 的 CC1/CC2 与死电池脚 CC1DB/CC2DB 相连，VDD 接 VREG_2V7。R2（1k）接在 VBUS 与 VBUS_VS_DISCH 之间，C1、C2 接 VREG_2V7 和 VREG_1V2。
+- **受电开关**：Q1（PMOS）的栅极由 U1 的 VBUS_EN_SNK 控制，R1（100k）把栅极上拉到 VBUS。Q1 把 VBUS 切换成 VBUS_SW。
+- **降压**：U2 的输入接 VBUS_SW，输入端有 C8、C9（10uF）和 C10（100nF）。L1（4.7uH）接在开关节点和 +5V 之间，C11、C12（22uF）为输出电容。BOOT 电容 C5 为 100nF。
+- **5V 反馈**：R5（22k）和 R6（3k）按 0.6V×(1+22/3) 算，输出 5.0V。
+- **3.3V**：U3 AP2112K-3.3 从 +5V 取电，输入输出电容为 C13、C14。
+- **直流输出**：J2 三针，依次为 5V、3V3、GND。
+- **I2C/Qwiic 编程口**：J3 四针，依次为 GND、3V3、SDA、SCL。R3、R4（4.7k）把 SDA、SCL 上拉到 3.3V，并连到 U1 的 SDA/SCL。
+- **电源和地**：全部用 KiCad 电源符号 GND、VBUS、+5V、+3V3，并加了 PWR_FLAG。取值都写在 Value 里。
+
+**检查结果**
+- run_erc：0 错误、0 警告。
+- verify_design：通过，分压计算和降压级的电感、自举电容检查都满足。
+- ngspice 没有运行。导出的网表里 U1、U2 和三个连接器没有 SPICE 模型，核心的 PD 和降压部分没法仿真。
+
+**需要注意的地方**
+1. U2 用了 SIC437A 符号（12A，MLP44-24L 封装），Value 写的 SIC477。SiC477 的真实引脚和封装可能不同，对照参考图时请留意。
+2. SIC437A 的 SW 引脚和 PHASE 引脚在 ERC 里类型冲突，我用 R10（0Ω）把它们连起来。
+3. R7 把 EN 上拉到内部 VDD，R9（2.2Ω）接在 VDD 和 VDRV 之间，MODE1/MODE2 都接地。这些是我按典型用法设的，没有对照 SiC477 数据手册核对。
+4. STUSB4500 的 PDO 档位需要通过 I2C 或 NVM 另行烧写。
+5. 工具不支持层次图纸，所以画成单页。
+6. 没有做 PCB 布局和布线，因为你只要求原理图。
+Files (design): design.kicad_sch.
+ERC passed; DRC not checked for the current revision; RAG passed; simulation not checked for the current revision.
+RAG: Every required rule matches the current schematic.

@@ -29,7 +29,7 @@ class Task:
     source: str
     prompt: str
     reference: Path
-    timeout_s: int = 180
+    timeout_s: int | None = None
     notes: str = ""
 
     def rendered_prompt(self) -> str:
@@ -43,12 +43,13 @@ TASKS: list[Task] = [
         level="easy",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Divider",
-        timeout_s=120,
-        notes="参考图是 5V 源和两只 1kΩ，串联后一端接地。",
+        notes="参考图是一只 5V 电压源和两只 1kΩ。功能验收也接受用 +5V 与 GND 表示外部 5V，参考图匹配分仍对照那只电压源。",
         reference=_portfolio("Voltage Divider"),
         prompt="""
-画一张两只电阻的直流分压原理图。电源是 5V。两只电阻都是 1kΩ，串联在电源和地之间，中点是输出。
-电源的一端接地。
+画一张两只电阻的直流分压原理图。这是一个由外部 5V 供电的电路。
+图里可以放一只 5V 电压源，也可以用 +5V 和 GND 电源符号表示外部供电。两种都按分压关系验收。
+参考图匹配分仍会对照参考图里的那只 5V 电压源，用来看差别，不作为唯一的通过条件。
+两只电阻都是 1kΩ，串联在供电和地之间，中点是输出。供电的一端接地。
 """.strip(),
     ),
     Task(
@@ -57,7 +58,6 @@ TASKS: list[Task] = [
         level="easy",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/Low Pass Filter",
-        timeout_s=120,
         notes="参考图是螺丝端子、1kΩ 和 1µF。电容另一端接地。",
         reference=_portfolio("Low Pass Filter"),
         prompt="""
@@ -71,7 +71,6 @@ TASKS: list[Task] = [
         level="easy",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/Simple LED Circuit",
-        timeout_s=120,
         notes="参考图是层次原理图：电池、轻触按键、未标阻值的电阻和 LED。评分读的是根图纸。",
         reference=_portfolio("Simple LED Circuit"),
         prompt="""
@@ -86,7 +85,6 @@ LED 阴极和电池负极都在 GND 上。电阻没有规定欧姆数，Value �
         level="easy",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/Buzzer Alarm",
-        timeout_s=120,
         notes="参考图用 VCC/GND 符号。集电极在 GND，蜂鸣器在 VCC 和发射极之间。",
         reference=_portfolio("Buzzer Alarm"),
         prompt="""
@@ -101,7 +99,6 @@ LED 阴极和电池负极都在 GND 上。电阻没有规定欧姆数，Value �
         level="medium",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/LED Blink Using IC555",
-        timeout_s=180,
         notes="参考图是 NA555P、两只 1MΩ、1.5nF、0.01µF、470Ω 和 LED。",
         reference=_portfolio("LED Blink Using IC555"),
         prompt="""
@@ -118,7 +115,6 @@ OUT 经 470Ω 接到 LED 阳极，LED 阴极接地。
         level="medium",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/Bridge Rectifier",
-        timeout_s=180,
         notes="参考图用两只 12V 源、四只 1N4007、4000µF 和 1kΩ。",
         reference=_portfolio("Bridge Rectifier"),
         prompt="""
@@ -133,7 +129,6 @@ OUT 经 470Ω 接到 LED 阳极，LED 阴极接地。
         level="medium",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/Voltage Regulator",
-        timeout_s=180,
         notes="参考图里四只整流二极管的 Value 是 D，不是具体型号。",
         reference=_portfolio("Voltage Regulator"),
         prompt="""
@@ -149,14 +144,15 @@ L7805 的输入接整流正，地脚接地，输出是 5V。10µF 从 5V 接到�
         level="medium",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/LED Circuit",
-        timeout_s=180,
-        notes="参考图是一节电池、三只 BC547、三只 10kΩ、三只 470Ω、九只 LED，另有三只未标数值的电容。",
+        notes="功能验收：发射极接地，集电极接各串末端阴极，470Ω 与三只 LED 串联。10kΩ 另一端和三只电容的接法题目不规定，不参与功能验收。参考图匹配分仍单独记录。",
         reference=_portfolio("LED Circuit"),
         prompt="""
-画一张三路 LED 驱动原理图，电源用 Battery_Cell。
-每一路有一只 BC547、一只 10kΩ、一只 470Ω 和三只 LED。
-10kΩ 接到基极。470Ω 串三只 LED，阴极朝向集电极那一侧。
-另外放三只电容，Value 写 C。电池负极接地。
+画一张三路 LED 驱动原理图，电源用 Battery_Cell。电池负极是地，三只 BC547 的发射极都接到这颗地。
+每一路有一只 BC547、一只 10kΩ、一只 470Ω 和三只串联 LED。
+10kΩ 的一端接该路基极。另一端是这一路的输入，不要求接到特定网络。
+470Ω 与三只 LED 串联。LED 阳极朝向电阻，阴极朝向下一只 LED，最后一只的阴极接到这一路的集电极。
+三只电容的 Value 写 C。题目没有规定电容接到哪里，连接方式不参与功能验收，只要三只都在图上。
+电池电压和电容数值题目没有给出。没有这些数就不要编造仿真条件，把仿真记为条件不足。
 """.strip(),
     ),
     Task(
@@ -165,7 +161,6 @@ L7805 的输入接整流正，地脚接地，输出是 5V。10µF 从 5V 接到�
         level="medium",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/METRONOME",
-        timeout_s=180,
         notes="参考图里的定时电阻、电容和电位器大多没有标数值。555 的 Value 是 555。",
         reference=_portfolio("METRONOME"),
         prompt="""
@@ -181,7 +176,6 @@ TRIG 与 THRES 连在一起，并经过其中一只电容。扬声器要接到�
         level="medium",
         tier="功能",
         source="benchmark/PCB-Design-Internship-Circuit-Portfolio/Motor Speed Controller",
-        timeout_s=180,
         notes="参考图是 ICM7555、L293、直流电机、两只 1N4001、两只 100Ω、1kΩ、10µF 和一只开关。",
         reference=_portfolio("Motor Speed Controller"),
         prompt="""
@@ -197,7 +191,6 @@ TRIG 与 THRES 连在一起，并经过其中一只电容。扬声器要接到�
         level="hard",
         tier="功能",
         source="benchmark/DualLM317BenchSupply",
-        timeout_s=300,
         notes="参考图是旧版 .sch，子图 current_limit_r.sch 会一并读入。",
         reference=BENCH / "DualLM317BenchSupply-master" / "DualLM317BenchSupply-master" / "DualLM317BenchSupply" / "DualLM317BenchSupply.sch",
         prompt="""
@@ -212,7 +205,6 @@ TRIG 与 THRES 连在一起，并经过其中一只电容。扬声器要接到�
         level="hard",
         tier="功能",
         source="benchmark/openPSU",
-        timeout_s=300,
         notes="参考图是旧版 .sch，符号来自同目录的 openPSU-cache.lib。",
         reference=BENCH / "openPSU-master" / "openPSU-master" / "hardware" / "design" / "openPSU.sch",
         prompt="""
@@ -227,7 +219,6 @@ TRIG 与 THRES 连在一起，并经过其中一只电容。扬声器要接到�
         level="hard",
         tier="功能",
         source="benchmark/usb-c-power-adapter",
-        timeout_s=300,
         notes="参考图是层次原理图。评分从根图纸 usb-c-power-adapter.kicad_sch 读入子图。",
         reference=BENCH / "usb-c-power-adapter-main" / "usb-c-power-adapter-main" / "usb-c-power-adapter.kicad_sch",
         prompt="""
@@ -242,7 +233,6 @@ TRIG 与 THRES 连在一起，并经过其中一只电容。扬声器要接到�
         level="hard",
         tier="功能",
         source="benchmark/Eurorack-VCO-Module",
-        timeout_s=300,
         notes="这份参考原理图放了 AS3340、两只 TL074 和 AS3360，没有画出导线。",
         reference=BENCH / "Eurorack-VCO-Module-main" / "Eurorack_VCO_Module.kicad_sch",
         prompt="""

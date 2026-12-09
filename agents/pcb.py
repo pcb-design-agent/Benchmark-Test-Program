@@ -70,8 +70,15 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _note(destination: Path, run_dir: Path, text: str) -> None:
+    reason = ""
+    result_path = run_dir / "result.json"
+    if result_path.is_file():
+        try:
+            reason = str(json.loads(result_path.read_text(encoding="utf-8")).get("exit_reason") or "")
+        except (OSError, ValueError):
+            reason = ""
     destination.with_name("agent_note.txt").write_text(
-        f"run_dir: {run_dir}\n\n{text}\n",
+        f"run_dir: {run_dir}\nexit_reason: {reason}\n\n{text}\n",
         encoding="utf-8",
     )
 

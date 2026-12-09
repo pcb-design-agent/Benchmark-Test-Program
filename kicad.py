@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import re
+import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -29,6 +30,8 @@ class Graph:
     pin_total: int = 0
     pin_connected: int = 0
     part_details: list[tuple[str, str, str]] = field(default_factory=list)
+    # ref, kind, norm, role, net name. net name is the power symbol when the net has one.
+    endpoints: list[dict] = field(default_factory=list)
 
     @property
     def connection_ratio(self) -> float:
@@ -45,6 +48,112 @@ def load_schematic(path: Path) -> Graph:
     if not stripped.startswith("(kicad_sch"):
         raise KicadError("文件不是 KiCad 原理图")
     return _load_modern(Path(path), text, set())
+
+
+def sibling_netlist(path: Path) -> Path | None:
+    """A KiCad XML netlist exported beside the schematic, if one was saved."""
+    folder = Path(path).parent
+    stem = Path(path).stem
+    for candidate in (folder / f"{stem}.net.xml", folder / f"{stem}.xml", folder / "netlist.xml"):
+        if candidate.is_file() and candidate.suffix.lower() == ".xml":
+            return candidate
+    return None
+
+
+def load_for_score(path: Path) -> Graph:
+    """Prefer a KiCad-exported netlist. Pin function comes from the file, not from geometry.
+
+    Without that export, read the schematic. The reader uses the same placement
+    transform as KiCad, so C/E and A/K follow pin number and pin function.
+    """
+    netlist = sibling_netlist(path)
+    if netlist is not None:
+        return load_kicad_netlist(netlist)
+    return load_schematic(path)
+
+
+def load_kicad_netlist(path: Path) -> Graph:
+    """Build the scoring graph from a kicad-cli XML netlist.
+
+    Endpoints are the reference, the pin number and the pin function KiCad wrote.
+    """
+    root = ET.parse(path).getroot()
+    parts: list[dict] = []
+    by_ref: dict[str, dict] = {}
+    for comp in root.findall("./components/comp"):
+        ref = comp.get("ref") or ""
+        value = (comp.findtext("value") or "").strip()
+        source = comp.find("libsource")
+        lib = source.get("lib") if source is not None else ""
+        part = source.get("part") if source is not None else ""
+        lib_id = f"{lib}:{part}" if lib else part
+        kind = _kind(lib_id, value, ref)
+        if kind in {"flag", "mechanical", "ground", "power"}:
+            continue
+        item = {"ref": ref, "kind": kind, "norm": _norm(kind, value, lib_id)}
+        parts.append(item)
+        by_ref[ref] = item
+    functions: dict[tuple[str, str], str] = {}
+    for libpart in root.findall("./libparts/libpart"):
+        lib = libpart.get("lib") or ""
+        part = libpart.get("part") or ""
+        for pin in libpart.findall("./pins/pin"):
+            functions[(f"{lib}:{part}", pin.get("num") or "")] = pin.get("name") or ""
+    grouped: dict[str, list[tuple[dict, str]]] = defaultdict(list)
+    power_names: dict[str, str] = {}
+    for net in root.findall("./nets/net"):
+        code = net.get("code") or net.get("name") or str(len(grouped) + 1)
+        label = _exported_power_name(net.get("name") or "")
+        if label:
+            power_names[code] = label
+        for node in net.findall("node"):
+            ref = node.get("ref") or ""
+            item = by_ref.get(ref)
+            if item is None:
+                continue
+            number = node.get("pin") or ""
+            raw = node.get("pinfunction") or ""
+            if not raw:
+                source = next((comp.find("libsource") for comp in root.findall("./components/comp") if comp.get("ref") == ref), None)
+                lib = source.get("lib") if source is not None else ""
+                part_name = source.get("part") if source is not None else ""
+                raw = functions.get((f"{lib}:{part_name}", number), "")
+            role = _role(item["kind"], raw.split("_")[0], number, {})
+            grouped[code].append((item, role, number))
+    nets = []
+    endpoints = []
+    connected = 0
+    pin_total = sum(len(nodes) for nodes in grouped.values())
+    for code, nodes in grouped.items():
+        names = (power_names[code],) if code in power_names else ()
+        if len(nodes) + len(names) < 2:
+            continue
+        connected += len(nodes)
+        signature = tuple(sorted((item["kind"], item["norm"], role) for item, role, _number in nodes))
+        nets.append((signature, names))
+        net_name = names[0] if names else f"n{code}"
+        for item, role, number in nodes:
+            endpoints.append({
+                "ref": item["ref"], "kind": item["kind"], "norm": item["norm"],
+                "role": role, "number": number, "net": net_name,
+            })
+    return Graph(
+        [(item["kind"], item["norm"]) for item in parts],
+        nets,
+        pin_total,
+        connected,
+        [(item["ref"], item["kind"], item["norm"]) for item in parts],
+        endpoints,
+    )
+
+
+def _exported_power_name(name: str) -> str:
+    upper = name.strip().upper()
+    if upper in {"GND", "AGND", "DGND", "VSS"} or upper.endswith("GND"):
+        return "GND"
+    if upper in {"VCC", "VDD", "+5V", "5V", "+3V3", "3V3", "+12V", "-12V"}:
+        return upper
+    return ""
 
 
 def score_against(reference: Graph, submission: Graph) -> list[tuple[str, float, float, str]]:
@@ -247,39 +356,42 @@ class _Builder:
 
         members: dict[tuple, list[tuple[int, str]]] = defaultdict(list)
         powers: dict[tuple, set[str]] = defaultdict(set)
-        for part_index, role, point in self.pins:
-            members[self.find(point)].append((part_index, role))
+        for part_index, role, point, _number in self.pins:
+            members[self.find(point)].append((part_index, role, _number))
         for point, name in self.power_at:
             powers[self.find(point)].add(name)
 
         nets = []
+        endpoints = []
         connected = 0
+        total = len(self.pins)
         for root, pins in members.items():
             names = tuple(sorted(powers.get(root, ())))
             if len(pins) + len(names) < 2:
                 continue
             connected += len(pins)
             signature = tuple(sorted(
-                (self.parts[index]["kind"], self.parts[index]["norm"], role) for index, role in pins
+                (self.parts[index]["kind"], self.parts[index]["norm"], role) for index, role, _number in pins
             ))
             nets.append((signature, names))
-        # 只连着电源符号、没有被上面计到的引脚已经算进 connected。
-        # 再补上那些和别的引脚同网、但所在网络被收进来的引脚：上面的循环已经计入。
-        # 孤立法则没有进入循环，保持未连接。
-        total = len(self.pins)
-        # 一个网络里的引脚若和电源或其他引脚在一起，上面按“进入了有效网络”计数。
-        # 重新数一次，避免把同一网络重复理解。
-        connected = 0
-        for root, pins in members.items():
-            names = powers.get(root, ())
-            if len(pins) + len(names) >= 2:
-                connected += len(pins)
+            net_name = names[0] if names else f"n{len(nets)}"
+            for index, role, number in pins:
+                part = self.parts[index]
+                endpoints.append({
+                    "ref": part["ref"],
+                    "kind": part["kind"],
+                    "norm": part["norm"],
+                    "role": role,
+                    "number": number,
+                    "net": net_name,
+                })
         return Graph(
             [(part["kind"], part["norm"]) for part in self.parts],
             nets,
             total,
             connected,
             [(part["ref"], part["kind"], part["norm"]) for part in self.parts],
+            endpoints,
         )
 
 
@@ -378,7 +490,7 @@ def _place_symbol(node: list, libraries: dict, builder: _Builder, sheet: str) ->
     if reference.startswith("#FLG") or "PWR_FLAG" in lib_id.upper():
         return
     kind = _kind(lib_id, value, reference)
-    if kind == "flag":
+    if kind in {"flag", "mechanical"}:
         return
     library = libraries.get(lib_id)
     pins = _library_pins(library, _number(node, "unit", 1), _number(node, "body_style", 1)) if library else []
@@ -402,7 +514,7 @@ def _place_symbol(node: list, libraries: dict, builder: _Builder, sheet: str) ->
     for pin in pins:
         world = _transform(pin["x"], pin["y"], sx, sy, rotation, mirror)
         role = _role(kind, pin["name"], pin["number"], sim)
-        builder.pins.append((existing, role, builder.point(sheet, world[0], world[1])))
+        builder.pins.append((existing, role, builder.point(sheet, world[0], world[1]), pin["number"]))
 
 
 def _library_pins(symbol: list | None, unit: int, body: int) -> list[dict]:
@@ -446,17 +558,25 @@ def _pin(node: list) -> dict | None:
 
 
 def _transform(x: float, y: float, sx: float, sy: float, rotation: float, mirror: str) -> tuple[float, float]:
-    if mirror == "x":
-        x = -x
-    elif mirror == "y":
-        y = -y
+    """Put a library pin on the sheet the way KiCad places it.
+
+    Symbol libraries are Y-up. KiCad negates Y, rotates clockwise, then mirrors.
+    (mirror x) flips across the X axis. Checked against kicad-cli on BC547 at
+    0/90/180/270 degrees and with mirror x or y: collector, base and emitter
+    land on the labels KiCad ties to those pin functions.
+    """
+    y = -y
     turn = int(round(rotation)) % 360
     if turn == 90:
-        x, y = -y, x
+        x, y = y, -x
     elif turn == 180:
         x, y = -x, -y
     elif turn == 270:
-        x, y = y, -x
+        x, y = -y, x
+    if mirror == "x":
+        y = -y
+    elif mirror == "y":
+        x = -x
     return sx + x, sy + y
 
 
@@ -469,13 +589,28 @@ def _kind(lib_id: str, value: str, reference: str) -> str:
     token = f"{lib} {value}".upper()
     if "PWR_FLAG" in token or reference.startswith("#FLG"):
         return "flag"
+    # Exclude pure mechanical / test-point / fiducial symbols from electrical component scoring
+    ref_upper = reference.upper()
+    val_upper = value.strip().upper()
+    if (
+        "MOUNTINGHOLE" in token
+        or "FIDUCIAL" in token
+        or "TESTPOINT" in token
+        or val_upper in {"HOLE", "MOUNTINGHOLE"}
+        or val_upper.startswith("TP_")
+        or re.fullmatch(r"H\d+", ref_upper)
+        or re.fullmatch(r"TP\d+", ref_upper)
+    ):
+        return "mechanical"
     if lib.startswith("power:") or reference.startswith("#PWR"):
         name = _power_name(lib_id, value).upper()
         if name in {"GND", "EARTH", "VSS", "AGND", "DGND"} or "GND" in name:
             return "ground"
         return "power"
-    if "variable" in lib or "potentiometer" in lib:
+    if "variable" in lib or "potentiometer" in lib or ref_upper.startswith("RV"):
         return "pot"
+    if "LM317" in token or "LM117" in token:
+        return "lm317"
     timer_name = re.sub(r"\s+", "", value).upper()
     if (
         "timer:" in lib
@@ -499,7 +634,7 @@ def _kind(lib_id: str, value: str, reference: str) -> str:
         return "speaker"
     if "motor" in lib and "driver" not in lib:
         return "motor"
-    if lib.startswith("switch:") or ":sw_" in lib:
+    if lib.startswith("switch:") or ":sw_" in lib or ref_upper.startswith("SW"):
         return "switch"
     if "fuse" in lib:
         return "fuse"
@@ -509,19 +644,19 @@ def _kind(lib_id: str, value: str, reference: str) -> str:
         return "connector"
     if "battery" in lib or "vdc" in lib or "vsin" in lib or "vsource" in lib or lib.endswith(":v"):
         return "source"
-    if "pnp" in token:
+    if "PNP" in token or any(p in token for p in ("TIP2955", "BC556", "BC557", "BC558", "BC856", "BC857", "2N3906", "2N2907")):
         return "pnp"
-    if "npn" in token or "transistor_bjt" in lib or lib.endswith(":q"):
+    if "NPN" in token or "transistor_bjt" in lib or lib.endswith(":q"):
         return "npn"
-    if "lm317" in token:
+    if "LM317" in token or "LM117" in token:
         return "lm317"
-    if "7805" in token or "regulator" in lib:
+    if re.search(r"(?:^|[^0-9])(78|79)\d{2}(?:$|[^0-9])", token) or "regulator" in lib:
         return "regulator"
     if "555" in token or "timer:" in lib:
         return "timer"
-    if "l293" in token or "driver_motor" in lib:
+    if "L293" in token or "driver_motor" in lib:
         return "l293"
-    if "zener" in token:
+    if "ZENER" in token:
         return "zener"
     if lib in {"r", "resistor"}:
         return "resistor"
@@ -709,7 +844,7 @@ def _place_legacy(block: list[str], library: dict[str, list[dict]], builder: _Bu
     if reference.startswith("#FLG"):
         return
     kind = _kind(lib_name, value, reference)
-    if kind == "flag":
+    if kind in {"flag", "mechanical"}:
         return
     if kind in {"ground", "power"}:
         point = builder.point(sheet, origin[0], origin[1])
@@ -721,7 +856,7 @@ def _place_legacy(block: list[str], library: dict[str, list[dict]], builder: _Bu
         world_x = origin[0] + pin["x"] * matrix[0] + pin["y"] * matrix[1]
         world_y = origin[1] + pin["x"] * matrix[2] + pin["y"] * matrix[3]
         role = _role(kind, pin["name"], pin["number"], {})
-        builder.pins.append((part_index, role, builder.point(sheet, world_x, world_y)))
+        builder.pins.append((part_index, role, builder.point(sheet, world_x, world_y), pin["number"]))
 
 
 def _legacy_library(directory: Path) -> dict[str, list[dict]]:
